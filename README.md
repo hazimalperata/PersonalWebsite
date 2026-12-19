@@ -67,7 +67,12 @@ Frontmatter fields (see `src/lib/content.ts` and any existing file, for example 
 | `storeLinks` | List of `{ store: appStore \| googlePlay, href }` |
 | `signal` | Id of the lane that belongs to this project, or leave it out |
 
-The body is MDX. Interface text around it (labels, headings) comes from the messages files.
+The body is MDX. Interface text around it (labels, headings) comes from the messages files. Two components are available
+in it, both with the file's real pixel size so the page does not shift while it loads:
+
+- `<Figure src width height alt title />`: an image with an optional caption (`title`).
+- `<Clip src poster width height label title />`: a short silent MP4. It plays by itself only while it is on screen and
+  motion is allowed.
 
 A project is tied to a lane in two places: `signal: "<lane id>"` in its frontmatter, and `slug` on the lane in
 `src/data/lanes.ts`. A project without a lane renders normally, just without a commit timeline in its header.
