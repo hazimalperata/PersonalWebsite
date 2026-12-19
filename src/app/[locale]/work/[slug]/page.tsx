@@ -65,7 +65,8 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/work/
   const next = index >= 0 ? all[(index + 1) % all.length] : null;
 
   return (
-    <Container className="pt-28 pb-24">
+    // Above the particle field, which comes later in the DOM and would otherwise paint over the cover and the text.
+    <Container className="relative z-10 pt-28 pb-24">
       <ProjectScene lane={p.meta.signal} />
       <Link
         href="/#work"
