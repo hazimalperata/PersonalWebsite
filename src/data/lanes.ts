@@ -1,4 +1,13 @@
-export type LaneId = "seller" | "mobile" | "admin" | "landing" | "dremly" | "posme" | "rommer" | "site";
+export type LaneId =
+  | "seller"
+  | "mobile"
+  | "admin"
+  | "landing"
+  | "dremly"
+  | "posme"
+  | "rommer"
+  | "hospital"
+  | "site";
 
 export interface Lane {
   id: LaneId;
@@ -41,5 +50,11 @@ export const lanes: Lane[] = [
     name: { en: "Movement analysis (Rommer)", tr: "Hareket analizi (Rommer)" },
     color: "#6EE7B7",
     slug: "rommer-movement-analysis",
+  },
+  {
+    id: "hospital",
+    name: { en: "Hospital system (Rommer)", tr: "Hastane sistemi (Rommer)" },
+    color: "#FF8FA3",
+    slug: "rommer-hospital-system",
   },
 ];

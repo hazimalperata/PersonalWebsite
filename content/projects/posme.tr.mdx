@@ -10,8 +10,10 @@ link: "https://apps.apple.com/us/app/posme-ai-your-pose-director/id6782053776"
 status: "completed"
 role: "Mobil geliştirici"
 stack:
-  - "Flutter"
-  - "Dart"
+  - "Expo"
+  - "React Native"
+  - "TypeScript"
+  - "Vision Camera"
 featured: true
 order: 2
 kind: "product"
@@ -34,19 +36,22 @@ Duracağın yeri kadraja alıp tek bir düğmeye basıyorsun. Posme o tek kareyi
 ## Uygulama ne yapıyor
 
 - **Poz rehberi**: Önerilen pozun taslağı, kadrajladığın sahneye göre canlı kamera görüntüsünün üstüne çizilir.
-- **Canlı yönlendirme**: Bir eşleşme puanı rehbere ne kadar yaklaştığını gösterir. Her biri bir okla birlikte gelen en fazla üç kısa satır neyi düzeltmen gerektiğini söyler; doğru yaptığında o satır kaybolur. Yönlendirme telefonun üzerinde çalışır.
-- **Sesli yönlendirme**: Bir sonraki düzeltme sesli okunabilir, böylece gözünü pozdan ayırmazsın. Tek dokunuşla kapatılır.
-- **Dokunmadan çekim**: Elini kaldırıp bekletince kamera geri sayar ve fotoğrafı çeker. 3, 5 ya da 10 saniyelik zamanlayıcı da var.
-- **Kaydetmeden önce önizleme**: Her fotoğraf önce bir önizleme ekranında açılır. Paylaşabilir, yapay zekâyla rötuşlayabilir ya da silebilirsin. Galerine yalnızca tuttuğun fotoğraflar kaydedilir.
+- **Ruh hâlin**: Bir ruh hâli seçip nerede olduğunu bir cümleyle yazıyorsun, öneri ikisini de hesaba katıyor.
+- **Canlı yönlendirme**: Bir eşleşme puanı rehbere ne kadar yaklaştığını gösterir. Kısa satırlar neyi düzeltmen gerektiğini söyler, oklar ne yöne hareket edeceğini gösterir. Yönlendirme telefonun üzerinde çalışır.
+- **Sesli yönlendirme**: Bir sonraki düzeltme iki sesten biriyle okunabilir, böylece gözünü pozdan ayırmazsın.
+- **Filtreler ve zamanlayıcı**: Filtreyi çekmeden önce canlı görürsün. Zamanlayıcı 3, 5 ya da 10 saniyeye ayarlanır.
+- **Yapay zekâ rötuşu**: Beğendiğin fotoğrafı rötuşlatır, ister aslını ister yenisini tutarsın.
 - **Geri bildirim**: Bir poz rehberi ya da rötuş tutmadıysa işaretleyip neyin yanlış gittiğini yazabilirsin.
-- **Misafir kullanım, çekim hakkı ve planlar**: Uygulama hesap açmadan da çalışır. Bir çekim hakkı, bir yapay zekâ poz rehberi demek; planlar dönem başına belirli sayıda çekim hakkı verir. Gerçek fotoğraf çekmek hiçbir zaman sınırlı değildir.
-- **Diller**: İngilizce ve Türkçe.
+- **Misafir kullanım, çekim hakkı ve planlar**: Uygulama hesap açmadan da çalışır. Bir yapay zekâ poz rehberi de bir rötuş da bir çekim hakkı kullanır; planlar dönem başına belirli sayıda çekim hakkı verir. Gerçek fotoğraf çekmek hiçbir zaman sınırlı değildir.
+- **Diller**: Sesli yönlendirme dahil dokuz dil: İngilizce, Türkçe, Almanca, İspanyolca, Fransızca, Portekizce, Japonca, Çince ve Hintçe.
 
 ## Kullanılan teknolojiler
 
-- **Flutter ve Dart**
-- **Kamera** erişimi; özellik bazlı klasör yapısı, durum için `flutter_bloc`, gezinme için `go_router`
+- TypeScript ile **Expo ve React Native**
+- Canlı görüntü için **Vision Camera**, poz algılama telefonun üzerinde
 - Uygulama içi satın alma ile **abonelikler**
+
+İlk sürüm Flutter ile yazılmıştı. Uygulamayı React Native ile yeniden yazdım, kullananlar normal bir güncellemeyle yeni sürüme geçti.
 
 ## Yayın durumu
 

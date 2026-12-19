@@ -4,6 +4,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { Link } from "@/i18n/navigation";
 import { NewTabHint } from "@/components/ui/NewTabHint";
 import type { AppLocale } from "@/i18n/routing";
+import { Clip } from "./Clip";
 
 const IMAGE_SIZES = "(min-width:1024px) 60vw, 100vw";
 
@@ -20,7 +21,7 @@ export function Figure({ src, alt, width, height, title }: ComponentProps<"img">
         unoptimized={src.toLowerCase().endsWith(".gif")}
         className="h-auto w-full rounded-lg"
       />
-      {title ? <figcaption className="mt-2 text-sm opacity-70">{title}</figcaption> : null}
+      {title ? <figcaption className="mt-2 text-sm">{title}</figcaption> : null}
     </figure>
   );
 }
@@ -63,5 +64,5 @@ function createAnchor(locale: AppLocale) {
 }
 
 export function MdxContent({ source, locale }: { source: string; locale: AppLocale }) {
-  return <MDXRemote source={source} components={{ img: Figure, a: createAnchor(locale) }} />;
+  return <MDXRemote source={source} components={{ img: Figure, a: createAnchor(locale), Figure, Clip }} />;
 }

@@ -1,0 +1,84 @@
+---
+title: "Lonesome"
+publishedAt: "2026-12-19"
+year: "2026"
+summary: "A small now-playing widget for Windows. It floats above your other windows, shows what Spotify is playing, and never takes focus from what you are doing."
+images:
+  - "/images/projects/lonesome/lonesome.webp"
+link: "https://github.com/hazimalperata/lonesome"
+status: "completed"
+role: "Developer"
+stack:
+  - "Python"
+  - "PySide6"
+  - "WinRT"
+featured: false
+order: 99
+kind: "personal"
+platforms: ["Windows"]
+---
+
+## Overview
+
+Lonesome shows what Spotify is playing in a small pill that stays on top of your other windows. It is free and open source, and it runs on Windows 10 and 11.
+
+It is built around one rule: it never takes focus. Skip a song in the middle of a sentence and the next letter still lands in your document.
+
+<Clip
+  src="/images/projects/lonesome/lonesome-demo.mp4"
+  poster="/images/projects/lonesome/lonesome-demo-poster.webp"
+  width="1040"
+  height="380"
+  label="The pointer skips a track on the pill, opens the large form, turns the volume down and folds it back"
+  title="Skipping a track, opening the large form, turning the volume down."
+/>
+
+[Download it](https://github.com/hazimalperata/lonesome/releases/latest) or [read the code](https://github.com/hazimalperata/lonesome) on GitHub.
+
+## What it does
+
+- **Small until you need it**: At rest it is a pill. Point at it and the buttons appear. Click it and it opens into a larger form with the cover, a seek bar and volume.
+- **Colours from the cover**: The glow, the progress bar and the shadow all come from the cover of the current track.
+- **Spotify's own volume**: Scroll over the widget to change it. The system volume stays where it is.
+- **No login**: It reads the media controls Windows already provides. It makes no network requests and collects nothing.
+- **Other players too**: One menu setting makes it follow any player that shows up in the Windows media controls, including most browsers.
+- **Quiet when it can be**: It stops drawing while the music is paused, and it does not animate if you turned animation effects off in Windows.
+
+<Figure
+  src="/images/projects/lonesome/lonesome-forms.webp"
+  width="1120"
+  height="744"
+  alt="Three states of the widget: a small pill with the track name, a wider pill with playback buttons, and a larger form with cover, seek bar and volume"
+  title="At rest, pointed at, and open."
+/>
+
+## How it works
+
+### One window that never resizes
+The pill and the large form share one transparent window, as large as the open form. Growing from one to the other is only a repaint. Animating the real window size used clearly more CPU when I tried it, and this is an app that stays open all day.
+
+### Drawn by hand
+There are no ready-made controls in it. Everything is painted in one pass, and the code that places a button for drawing is the same code that checks whether you clicked it. A button can't appear in one place and react in another.
+
+### Animations you can interrupt
+Every movement starts from where things are at that moment. If you leave halfway through, the pill turns back from that point instead of jumping.
+
+<Figure
+  src="/images/projects/lonesome/lonesome-colors.webp"
+  width="1820"
+  height="668"
+  alt="The open form with four different covers, each with matching colours"
+  title="The same form with four covers. The songs and covers on this page are made up."
+/>
+
+## Known limits
+
+It runs on Windows only. Screen readers can't see its controls yet, so the keyboard's media keys and Spotify itself are still the accessible way to do the same things.
+
+## Built with
+
+- Python, with PySide6 (Qt) for the window and the drawing
+- The Windows media controls, through WinRT, for the current track and playback
+- pycaw for Spotify's level in the Windows volume mixer
+
+The idea came from [Spotify-Widget](https://github.com/n0thingistrue/Spotify-Widget). Lonesome is written from scratch and shares no code with it. It is not affiliated with Spotify.

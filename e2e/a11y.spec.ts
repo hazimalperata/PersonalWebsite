@@ -4,7 +4,7 @@ import { expectStaticTimelineShownOnHome, waitForHeroSettled } from "./helpers";
 
 // Serious and critical only. Run with the particle canvas live (swiftshader) and with reduced motion (static
 // timeline), since the two draw different DOM.
-const PATHS = ["/", "/tr", "/work/dremly", "/gallery", "/xyz"];
+const PATHS = ["/", "/tr", "/work/dremly", "/work/lonesome", "/gallery", "/xyz"];
 
 async function audit(page: Page) {
   await page.waitForLoadState("networkidle");

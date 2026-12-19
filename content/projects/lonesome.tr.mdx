@@ -1,0 +1,84 @@
+---
+title: "Lonesome"
+publishedAt: "2026-12-19"
+year: "2026"
+summary: "Windows için küçük bir müzik widget'ı. Diğer pencerelerin üstünde durur, Spotify'da çalanı gösterir ve yaptığın işten odağı hiç almaz."
+images:
+  - "/images/projects/lonesome/lonesome.webp"
+link: "https://github.com/hazimalperata/lonesome"
+status: "completed"
+role: "Geliştirici"
+stack:
+  - "Python"
+  - "PySide6"
+  - "WinRT"
+featured: false
+order: 99
+kind: "personal"
+platforms: ["Windows"]
+---
+
+## Genel bakış
+
+Lonesome, Spotify'da çalanı diğer pencerelerin üstünde duran küçük bir hapta gösteriyor. Ücretsiz ve açık kaynak, Windows 10 ve 11'de çalışıyor.
+
+Tek bir kural üzerine kurulu: odağı asla almıyor. Cümlenin ortasında şarkı atla, sıradaki harf yine belgene düşer.
+
+<Clip
+  src="/images/projects/lonesome/lonesome-demo.mp4"
+  poster="/images/projects/lonesome/lonesome-demo-poster.webp"
+  width="1040"
+  height="380"
+  label="İmleç hapta şarkı atlıyor, büyük formu açıyor, sesi kısıyor ve formu yeniden kapatıyor"
+  title="Şarkı atlama, büyük formu açma, sesi kısma."
+/>
+
+GitHub'dan [indirebilir](https://github.com/hazimalperata/lonesome/releases/latest) ya da [kodunu okuyabilirsin](https://github.com/hazimalperata/lonesome).
+
+## Neler yapıyor
+
+- **Gerekene kadar küçük**: Dururken bir hap. Üstüne gelince düğmeler çıkıyor, tıklayınca kapak, ilerleme çubuğu ve ses ayarı olan büyük forma açılıyor.
+- **Renkler kapaktan**: Parıltı, ilerleme çubuğu ve gölge, çalan şarkının kapağından geliyor.
+- **Yalnız Spotify'ın sesi**: Widget'ın üstünde tekerleği çevirince değişiyor, sistemin sesi olduğu yerde kalıyor.
+- **Giriş yok**: Windows'un zaten sunduğu medya denetimlerini okuyor. Ağa hiç bağlanmıyor, hiçbir veri toplamıyor.
+- **Başka oynatıcılar da olur**: Menüden tek ayarla, Windows medya denetimlerinde görünen her oynatıcıyı izleyebiliyor. Çoğu tarayıcı buna dahil.
+- **Gereksiz yere çalışmıyor**: Müzik duraklayınca çizmeyi bırakıyor. Windows'ta animasyon efektlerini kapattıysan animasyon da yapmıyor.
+
+<Figure
+  src="/images/projects/lonesome/lonesome-forms.webp"
+  width="1120"
+  height="744"
+  alt="Widget'ın üç hâli: şarkı adı görünen küçük hap, oynatma düğmeleri çıkmış geniş hap, kapak, ilerleme çubuğu ve ses ayarı olan büyük form"
+  title="Dururken, üstüne gelince ve açıkken."
+/>
+
+## Nasıl çalışıyor
+
+### Hiç boyut değiştirmeyen tek pencere
+Hap ve büyük form, açık form büyüklüğünde tek bir saydam pencereyi paylaşıyor. Birinden diğerine geçmek yalnızca yeniden çizmek demek. Pencerenin gerçek boyutunu canlandırmayı denediğimde işlemciyi belirgin biçimde daha çok yordu, bu ise bütün gün açık kalan bir uygulama.
+
+### Elle çizilmiş
+İçinde hazır bileşen yok. Her şey tek seferde çiziliyor. Bir düğmenin nereye çizileceğini söyleyen kodla ona tıklanıp tıklanmadığına bakan kod aynı, yani düğme bir yerde görünüp başka yerde tepki veremiyor.
+
+### Yarıda kesilebilen animasyonlar
+Her hareket, o an nerede kalındıysa oradan başlıyor. Yarı yolda vazgeçersen hap sıçramadan, olduğu noktadan geri dönüyor.
+
+<Figure
+  src="/images/projects/lonesome/lonesome-colors.webp"
+  width="1820"
+  height="668"
+  alt="Dört farklı kapakla açık form, her birinde kapağa uyan renkler"
+  title="Aynı form, dört farklı kapak. Bu sayfadaki şarkılar ve kapaklar uydurma."
+/>
+
+## Bilinen sınırlar
+
+Yalnız Windows'ta çalışıyor. Ekran okuyucular düğmelerini henüz göremiyor; aynı işler için erişilebilir yol şimdilik klavyedeki medya tuşları ve Spotify'ın kendisi.
+
+## Kullandıklarım
+
+- Pencere ve çizim için Python ve PySide6 (Qt)
+- Çalan şarkı ve oynatma için WinRT üzerinden Windows medya denetimleri
+- Spotify'ın Windows ses karıştırıcısındaki düzeyi için pycaw
+
+Fikir [Spotify-Widget](https://github.com/n0thingistrue/Spotify-Widget)'tan geldi. Lonesome sıfırdan yazıldı, onunla ortak kodu yok. Spotify ile bir bağı da yok.

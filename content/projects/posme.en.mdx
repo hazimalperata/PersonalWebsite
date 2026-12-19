@@ -10,8 +10,10 @@ link: "https://apps.apple.com/us/app/posme-ai-your-pose-director/id6782053776"
 status: "completed"
 role: "Mobile engineer"
 stack:
-  - "Flutter"
-  - "Dart"
+  - "Expo"
+  - "React Native"
+  - "TypeScript"
+  - "Vision Camera"
 featured: true
 order: 2
 kind: "product"
@@ -34,19 +36,22 @@ You frame the spot where you will stand and tap one button. Posme reads that sin
 ## What the app does
 
 - **Pose guide**: An outline of the suggested pose is drawn on the live camera view, based on the scene you framed.
-- **Live coaching**: A match score shows how close you are to the guide. Up to three short lines, each with an arrow, say what to fix, and each one disappears once you get it right. Coaching runs on the phone.
-- **Voice guidance**: The next fix can be read out loud, so you can keep looking at the pose. It can be turned off with one tap.
-- **Hands-free shutter**: Raise a hand and hold it, and the camera counts down and takes the photo. A 3, 5 or 10 second timer is also available.
-- **Review before saving**: Every photo opens a review screen first. You can share it, retouch it with AI, or discard it. Only the photos you keep are saved to your gallery.
+- **Your mood**: You pick a mood and write a sentence about where you are, and the suggestion takes both into account.
+- **Live coaching**: A match score shows how close you are to the guide. Short lines say what to fix, and arrows show which way to move. Coaching runs on the phone.
+- **Voice guidance**: The next fix can be read out loud in one of two voices, so you can keep looking at the pose.
+- **Filters and timer**: You see a filter live before you shoot. The timer can be set to 3, 5 or 10 seconds.
+- **AI retouch**: Retouch a photo you like, then keep either the original or the new one.
 - **Feedback**: If a pose guide or a retouch misses, you can flag it and say what went wrong.
-- **Guest use, shots and plans**: The app works without an account. A shot is one AI pose guide, and plans give a set number of shots per period. Taking real photos is never limited.
-- **Languages**: English and Turkish.
+- **Guest use, shots and plans**: The app works without an account. An AI pose guide uses one shot and so does a retouch, and plans give a set number of shots per period. Taking real photos is never limited.
+- **Languages**: Nine, including the coach's voice: English, Turkish, German, Spanish, French, Portuguese, Japanese, Chinese and Hindi.
 
 ## Technologies
 
-- **Flutter and Dart**
-- **Camera** access with a feature-based structure, `flutter_bloc` for state and `go_router` for navigation
+- **Expo and React Native**, with TypeScript
+- **Vision Camera** for the live view, with pose detection on the phone
 - **Subscriptions** through in-app purchases
+
+The first version was written in Flutter. I rebuilt the app in React Native, and people who already had it moved over with a normal update.
 
 ## Availability
 

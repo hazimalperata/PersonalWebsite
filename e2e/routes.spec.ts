@@ -40,6 +40,21 @@ test("old URLs keep working", async ({ page }) => {
   await expect(page).toHaveURL(/\/work\/the-pale-blue-dot$/);
 });
 
+for (const path of ["/", "/gallery"]) {
+  test(`the link preview image of ${path} exists at its stated size`, async ({ page, request }) => {
+    await page.goto(path);
+    const meta = (property: string) => page.locator(`meta[property="${property}"]`).getAttribute("content");
+    const res = await request.get(new URL((await meta("og:image")) ?? "").pathname);
+    expect(res.status()).toBe(200);
+    const png = await res.body();
+    // width and height sit at a fixed offset in a PNG header
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)].map(String)).toEqual([
+      await meta("og:image:width"),
+      await meta("og:image:height"),
+    ]);
+  });
+}
+
 test("/gallery answers 200 with one h1", async ({ page }) => {
   const res = await page.goto("/gallery");
   expect(res?.status()).toBe(200);

@@ -50,7 +50,7 @@ describe("points", () => {
 });
 
 describe("buildProjectState", () => {
-  it("forms a 217-point lane's own timeline inside the header box", () => {
+  it("forms a lane's own timeline inside the header box", () => {
     const li = laneIndex("posme");
     const s = buildProjectState(pts, L, "posme", box);
     expect(idxOf("posme")).toHaveLength(laneTotal("posme"));
@@ -63,7 +63,7 @@ describe("buildProjectState", () => {
     }
     expect(s.meta.focus).toBe(li);
     expect(s.calm).toBe(false);
-    // 217 points are not sparse: normal point size, no axis
+    // hundreds of points are not sparse: normal point size, no axis
     expect(s.pointScale).toBe(1);
     expect(s.axis).toBeNull();
   });
