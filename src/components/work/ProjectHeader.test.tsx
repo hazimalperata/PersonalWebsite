@@ -29,6 +29,7 @@ vi.mock("next/image", () => ({
 
 import { ProjectHeader } from "./ProjectHeader";
 import type { ProjectMeta } from "@/lib/content";
+import { laneTotal } from "@/lib/signal/data";
 
 const base: ProjectMeta = {
   slug: "posme",
@@ -69,14 +70,14 @@ describe("ProjectHeader", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Posme");
     const line = screen.getByTestId("lane-line").textContent ?? "";
     expect(line).toMatch(/^\d[\d,]* commits? · [A-Z][a-z]{2}(–[A-Z][a-z]{2})? \d{4}/);
-    expect(line.startsWith("217 commits")).toBe(true);
+    expect(line.startsWith(`${laneTotal("posme").toLocaleString("en")} commits`)).toBe(true);
     expect(container.querySelector("[data-signal-header]")).not.toBeNull();
   });
 
   it("formats the count and months per locale in Turkish", async () => {
     await renderHeader({ ...base, locale: "tr" }, "tr");
     const line = screen.getByTestId("lane-line").textContent ?? "";
-    expect(line.startsWith("217 commit · ")).toBe(true);
+    expect(line.startsWith(`${laneTotal("posme").toLocaleString("tr")} commit · `)).toBe(true);
     expect(line).toMatch(/(Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara)/);
   });
 

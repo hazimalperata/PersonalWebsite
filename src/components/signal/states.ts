@@ -353,6 +353,7 @@ const SHAPES: Record<LaneId, Shape> = {
   posme: "phone",
   dremly: "phone",
   rommer: "skeleton",
+  hospital: "phone",
 };
 
 /**

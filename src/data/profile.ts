@@ -59,12 +59,12 @@ export const profile = {
       to: null,
       points: [
         {
-          en: "Build and ship Dremly (Expo, React Native) and Posme (Flutter). Both are live on the App Store and Google Play.",
-          tr: "Dremly'yi (Expo, React Native) ve Posme'yi (Flutter) geliştirip yayınlıyorum. İkisi de App Store ve Google Play'de.",
+          en: "Build and ship Dremly and Posme with Expo and React Native. Both are live on the App Store and Google Play.",
+          tr: "Dremly'yi ve Posme'yi Expo ve React Native ile geliştirip yayınlıyorum. İkisi de App Store ve Google Play'de.",
         },
         {
-          en: "Built a movement-analysis platform for Rommer International, a hospital: pose analysis on the device in the mobile app, a web panel for staff, and the backend.",
-          tr: "Rommer International hastanesi için bir hareket analizi platformu kurdum: mobil uygulamada cihaz üzerinde poz analizi, personel için web paneli ve backend.",
+          en: "Built a movement-analysis platform for Rommer International, a hospital: the mobile app, the staff panel and the backend. Now building the staff app for the hospital's internal system.",
+          tr: "Rommer International hastanesi için bir hareket analizi platformu kurdum: mobil uygulama, personel paneli ve backend. Şimdi hastanenin iç sistemi için personel uygulamasını geliştiriyorum.",
         },
         {
           en: "Maintain the mobile app template and admin kit that new apps start from.",
