@@ -24,7 +24,7 @@ function photo(orientation: Orientation, n: number): GalleryPhoto {
     ...SIZES[orientation],
     alt: {
       en: `Photo ${n} from Hazim's gallery, ${landscape ? "landscape" : "portrait"}`,
-      tr: `Hazım'ın galerisinden ${n}. fotoğraf, ${landscape ? "yatay" : "dikey"}`,
+      tr: `Hazim'in galerisinden ${n}. fotoğraf, ${landscape ? "yatay" : "dikey"}`,
     },
   };
 }
