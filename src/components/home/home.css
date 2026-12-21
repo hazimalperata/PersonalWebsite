@@ -1,0 +1,352 @@
+/* Home hero (Transit). Ported from the lab prototype; Task 2 extends this file. */
+.tn-hero {
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--hdr) + 28px) var(--pad) 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 4.3fr) minmax(0, 7.7fr);
+  gap: clamp(16px, 3vw, 56px);
+  align-items: center;
+}
+.tn-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.tn-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  color: var(--ink);
+}
+.tn-eyebrow b {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 13px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+}
+.tn-eyebrow span {
+  color: var(--mute);
+}
+.tn-h1 {
+  font-size: clamp(44px, 4.7vw, 88px);
+}
+.tn-h1 {
+  text-wrap: balance;
+}
+.tn-h1 .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.tn-h1 .w > span {
+  display: inline-block;
+  will-change: transform;
+}
+/* the rotating phrase: every phrase sits in one grid cell, so the line is as wide and as tall as the longest one and nothing moves */
+.tn-rot-line {
+  display: block;
+  /* the longest phrase must fit the column on one line, in either language */
+  font-size: min(1em, 10.6cqw);
+}
+@media (max-width: 899px) {
+  .tn-rot-line {
+    font-size: min(1em, 9.6vw);
+  }
+}
+/* the word after the phrase (Turkish: the verb) keeps clear of the phrase's underline */
+.tn-rot-line + .tn-rot-line {
+  margin-top: 0.1em;
+}
+.tn-h1 .w > .tn-rot {
+  display: inline-grid;
+}
+.tn-rp {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  visibility: hidden;
+}
+.tn-rp[data-on] {
+  visibility: visible;
+}
+.tn-rp-t {
+  position: relative;
+  display: inline-block;
+}
+.tn-ul-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 0.09em;
+  overflow: hidden;
+}
+.tn-ul {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--lc);
+}
+.tn-hero .tn-ln {
+  transition: none;
+}
+.tn-lede {
+  max-width: 34em;
+  margin: 0;
+  color: var(--ink);
+}
+.tn-lede + .tn-lede {
+  color: var(--mute);
+  font-size: 15px;
+}
+.tn-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.tn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 24px;
+  border-radius: 26px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.tn-btn:hover {
+  background: #fff;
+  color: var(--ink);
+}
+.tn-btn[data-ghost="1"] {
+  background: #fff;
+  color: var(--ink);
+}
+.tn-btn[data-ghost="1"]:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.tn-btn svg {
+  width: 18px;
+  height: 18px;
+}
+/* proof under the buttons: three plain lines, each on a small station dot */
+.tn-proof {
+  display: grid;
+  gap: 7px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--mute);
+}
+.tn-proof li {
+  display: grid;
+  grid-template-columns: 9px 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+.tn-proof li::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #fff;
+  transform: translateY(1px);
+}
+/* 900-1099: the first screen is tight there, the proof stays at the end of the page */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .tn-proof {
+    display: none;
+  }
+}
+.tn-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tn-facts li {
+  padding: 6px 10px;
+  border: 1px solid var(--hair);
+  background: #fff;
+  border-radius: 4px;
+  color: var(--mute);
+}
+.tn-hero-map {
+  position: relative;
+  min-width: 0;
+}
+.tn-hero-map .tn-map[data-layout="tall"] {
+  display: none;
+}
+.tn-hero-map .tn-map[data-layout="wide"] {
+  max-height: calc(100svh - var(--hdr) - 56px);
+}
+.tn-legend-m {
+  display: none;
+}
+@media (max-width: 899px) {
+  .tn-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-bottom: 40px;
+    align-items: start;
+  }
+  .tn-hero-map .tn-map[data-layout="wide"] {
+    display: none;
+  }
+  .tn-hero-map .tn-map[data-layout="tall"] {
+    display: block;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+  .tn-h1 {
+    font-size: clamp(42px, 12.4vw, 70px);
+  }
+  .tn-legend-m {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    margin: 26px auto 0;
+    max-width: 440px;
+    padding: 0;
+    list-style: none;
+  }
+  .tn-legend-m li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 500;
+  }
+}
+@media (max-width: 899px) {
+  .tn-hero {
+    row-gap: 18px;
+  }
+  .tn-hero-copy {
+    display: contents;
+  }
+  .tn-hero-copy > * {
+    order: 5;
+  }
+  .tn-hero-copy > .tn-eyebrow {
+    order: 1;
+  }
+  .tn-hero-copy > .tn-h1 {
+    order: 2;
+    font-size: clamp(38px, 10.6vw, 64px);
+  }
+  /* the pitch and the buttons come before the map on a phone: nobody should scroll a whole map to find "write to me" */
+  .tn-hero-copy > .tn-h1 + .tn-lede,
+  .tn-hero-copy > .tn-cta {
+    order: 3;
+  }
+  .tn-hero .tn-cta .tn-btn {
+    justify-content: center;
+  }
+  .tn-hero-map {
+    order: 4;
+  }
+  .tn-eyebrow span:last-child {
+    display: none;
+  }
+}
+
+/* ---------- hero: the map is the hero ---------- */
+/* The copy column is a size container: the headline is sized from the column, so no word can run into the map. */
+.tn-hero-copy {
+  container-type: inline-size;
+}
+.tn-h1 {
+  font-size: clamp(34px, 13.5cqw, 112px);
+}
+.tn-eyebrow b {
+  /* the name is written in capitals in the message: never let locale-aware uppercasing touch it (Turkish: Hazim -> HAZİM) */
+  text-transform: none;
+}
+@media (min-width: 1024px) {
+  .tn-hero {
+    grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+    gap: clamp(16px, 2.4vw, 44px);
+  }
+  /* the map runs out to the edge of the window: it is the hero (at least 55% of the width, about 60vh tall at 1440x900) */
+  .tn-hero-map {
+    margin-right: calc(-1 * var(--pad));
+  }
+  .tn-lede + .tn-lede {
+    display: none;
+  }
+}
+/* 1024-1099: still side by side, the copy column a little wider and the type a little smaller */
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .tn-hero {
+    grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+    row-gap: 0;
+  }
+  .tn-hero-copy {
+    gap: 16px;
+  }
+  .tn-lede {
+    font-size: 15px;
+  }
+  .tn-btn {
+    height: 46px;
+    padding: 0 18px;
+  }
+}
+/* 900-1023: copy above, the map full width below it */
+@media (min-width: 900px) and (max-width: 1023px) {
+  .tn-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    align-items: start;
+    row-gap: 28px;
+    padding-bottom: 48px;
+  }
+  .tn-h1 {
+    font-size: clamp(40px, 6.6vw, 72px);
+  }
+  .tn-lede + .tn-lede {
+    display: none;
+  }
+  .tn-hero-copy {
+    gap: 16px;
+  }
+  .tn-hero-map .tn-map[data-layout="wide"] {
+    max-height: none;
+  }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .tn-hero-map .tn-map[data-layout="tall"],
+  .tn-legend-m {
+    max-width: 560px;
+  }
+}
+@media (max-width: 899px) {
+  .tn-hero-copy {
+    container-type: normal;
+  }
+}

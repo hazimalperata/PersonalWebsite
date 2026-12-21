@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { getLenis } from "@/components/signal/lenis";
 
 export interface LightboxItem {
   src: string;
@@ -54,12 +53,8 @@ export function Lightbox({ items, index, onClose, onIndex }: LightboxProps) {
     if (!isPresent) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    // smooth scroll (desktop with motion) ignores overflow: hidden, so it is paused explicitly
-    const lenis = getLenis();
-    lenis?.stop();
     return () => {
       document.body.style.overflow = previous;
-      lenis?.start();
     };
   }, [isPresent]);
 

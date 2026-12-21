@@ -1,6 +1,5 @@
 {
   "back": "All work",
-  "more": "More projects",
   "role": "Role",
   "link": "Visit",
   "status": "Status",
@@ -15,11 +14,22 @@
     "startup": "Startup",
     "personal": "Personal"
   },
-  "commits": "{count, plural, one {# commit} other {# commits}}",
-  "prev": "Previous",
-  "next": "Next",
   "englishOnly": "This page is available in English only.",
   "completed": "Completed",
   "inProgress": "In progress",
-  "planned": "Planned"
+  "planned": "Planned",
+  "type": "Type",
+  "year": "Year",
+  "platforms": "Platforms",
+  "facts": "Facts",
+  "links": "Links",
+  "nextStop": "Next stop",
+  "changeHere": "Change here",
+  "previousStop": "Previous stop",
+  "noLine": "Retired version",
+  "cta": {
+    "ask": "Need something like this?",
+    "link": "Tell me about it.",
+    "subject": "About {project}"
+  }
 }

@@ -16,11 +16,14 @@ const legacy = [
   ["/earth", "/work/the-pale-blue-dot"],
 ];
 
+// A renamed project keeps its old address.
+const renamed = [["/work/react-window-modals", "/work/react-floating-windows"]];
+
 const nextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   experimental: { globalNotFound: true },
   async redirects() {
-    return legacy.flatMap(([from, to]) => [
+    return [...legacy, ...renamed].flatMap(([from, to]) => [
       { source: from, destination: to, permanent: true },
       { source: `/tr${from}`, destination: `/tr${to.startsWith("/#") ? to.slice(1) : to}`, permanent: true },
     ]);

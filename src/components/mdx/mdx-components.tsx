@@ -4,7 +4,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { Link } from "@/i18n/navigation";
 import { NewTabHint } from "@/components/ui/NewTabHint";
 import type { AppLocale } from "@/i18n/routing";
-import { Clip } from "./Clip";
+import { Clip, PhoneClip } from "./Clip";
 
 const IMAGE_SIZES = "(min-width:1024px) 60vw, 100vw";
 
@@ -64,5 +64,5 @@ function createAnchor(locale: AppLocale) {
 }
 
 export function MdxContent({ source, locale }: { source: string; locale: AppLocale }) {
-  return <MDXRemote source={source} components={{ img: Figure, a: createAnchor(locale), Figure, Clip }} />;
+  return <MDXRemote source={source} components={{ img: Figure, a: createAnchor(locale), Figure, Clip, PhoneClip }} />;
 }

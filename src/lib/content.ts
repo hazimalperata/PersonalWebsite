@@ -3,7 +3,6 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import type { AppLocale } from "@/i18n/routing";
-import { lanes, type LaneId } from "@/lib/signal/data";
 
 export type ProjectStatus = "completed" | "inProgress" | "planned";
 
@@ -34,7 +33,6 @@ export interface ProjectMeta {
   platforms: string[];
   storeLinks: StoreLink[];
   portraitImages: boolean;
-  signal: LaneId | null;
 }
 
 const FALLBACK_LOCALE: AppLocale = "en";
@@ -66,10 +64,6 @@ function toStatus(value: unknown): ProjectStatus {
 
 function toKind(value: unknown): ProjectKind {
   return KINDS.includes(value as ProjectKind) ? (value as ProjectKind) : "personal";
-}
-
-function toSignal(value: unknown): LaneId | null {
-  return lanes.some((l) => l.id === value) ? (value as LaneId) : null;
 }
 
 function toStoreLinks(value: unknown): StoreLink[] {
@@ -112,7 +106,6 @@ function toMeta(
     platforms: Array.isArray(data.platforms) ? data.platforms.map(String) : [],
     storeLinks: toStoreLinks(data.storeLinks),
     portraitImages: data.portraitImages === true,
-    signal: toSignal(data.signal),
   };
 }
 

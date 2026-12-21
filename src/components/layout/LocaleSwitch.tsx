@@ -12,7 +12,7 @@ export function LocaleSwitch() {
     <button
       type="button"
       lang={next}
-      className="text-xs text-fg-2 hover:text-fg"
+      className="tn-lang tn-mono"
       onClick={() => router.replace(pathname, { locale: next })}
     >
       {t("switch")}

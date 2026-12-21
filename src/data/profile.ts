@@ -5,6 +5,8 @@ export type SocialIcon = "linkedin" | "github" | "instagram" | "email";
 export interface ExperienceItem {
   company: string;
   role: L;
+  /** One short line on what the company is, shown under its name. */
+  about?: L;
   /** ISO month, e.g. "2021-11" */
   from: string;
   /** ISO month; `null` means "present" */
@@ -54,17 +56,22 @@ export const profile = {
   experience: [
     {
       company: "Tersane Dijital",
-      role: { en: "Mobile & Web Engineer", tr: "Mobil ve Web Geliştirici" },
+      about: { en: "A digital agency, where I work now", tr: "Şu an çalıştığım dijital ajans" },
+      role: { en: "Software Engineer", tr: "Yazılım Geliştirici" },
       from: "2026-07",
       to: null,
       points: [
         {
-          en: "Build and ship Dremly and Posme with Expo and React Native. Both are live on the App Store and Google Play.",
-          tr: "Dremly'yi ve Posme'yi Expo ve React Native ile geliştirip yayınlıyorum. İkisi de App Store ve Google Play'de.",
+          en: "Build and ship Dremly and Posme: the iOS and Android apps, and the backends and admin panels behind them. Both are live on the App Store and Google Play.",
+          tr: "Dremly'yi ve Posme'yi geliştirip yayınlıyorum: iOS ve Android uygulamaları, arkalarındaki backend'ler ve yönetim panelleri. İkisi de App Store ve Google Play'de.",
         },
         {
           en: "Built a movement-analysis platform for Rommer International, a hospital: the mobile app, the staff panel and the backend. Now building the staff app for the hospital's internal system.",
           tr: "Rommer International hastanesi için bir hareket analizi platformu kurdum: mobil uygulama, personel paneli ve backend. Şimdi hastanenin iç sistemi için personel uygulamasını geliştiriyorum.",
+        },
+        {
+          en: "Run the server the products live on: releases, monitoring, status pages and a daily report for the team.",
+          tr: "Ürünlerin çalıştığı sunucuyu yönetiyorum: yayınlar, izleme, durum sayfaları ve ekibe giden günlük rapor.",
         },
         {
           en: "Maintain the mobile app template and admin kit that new apps start from.",

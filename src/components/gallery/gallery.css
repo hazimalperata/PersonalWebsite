@@ -1,0 +1,144 @@
+/* Gallery on paper: an ink sign with the seven line colours under it, then the photos in hairline frames. */
+.gl-page {
+  padding-top: var(--hdr);
+}
+.gl-sign {
+  position: relative;
+  background: var(--ink);
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+.gl-sign-in {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 22px);
+  padding-top: clamp(40px, 6vw, 88px);
+  padding-bottom: clamp(32px, 4.4vw, 60px);
+}
+.gl-title {
+  margin: 0;
+  font-size: clamp(56px, 11vw, 168px);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.gl-intro {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1.35;
+  font-weight: 500;
+}
+.gl-lines {
+  display: flex;
+  height: 12px;
+}
+.gl-lines i {
+  flex: 1;
+}
+.gl-body {
+  padding-top: clamp(32px, 4vw, 56px);
+  padding-bottom: clamp(64px, 8vw, 128px);
+}
+.gl-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gl-thumb {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  border-radius: 4px;
+  cursor: zoom-in;
+  box-shadow:
+    0 0 0 1px var(--hair),
+    0 18px 36px -26px rgba(17, 20, 24, 0.45);
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+.gl-thumb img {
+  display: block;
+}
+@media (hover: hover) {
+  .gl-thumb:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 2px var(--ink),
+      0 26px 40px -24px rgba(17, 20, 24, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gl-title,
+  .gl-intro {
+    animation: gl-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .gl-intro {
+    animation-delay: 0.15s;
+  }
+  .gl-lines i {
+    animation: gl-slide 0.7s cubic-bezier(0.7, 0, 0.2, 1) both;
+    animation-delay: calc(0.1s * var(--i, 0));
+  }
+  .gl-lines i:nth-child(1) {
+    --i: 0;
+  }
+  .gl-lines i:nth-child(2) {
+    --i: 1;
+  }
+  .gl-lines i:nth-child(3) {
+    --i: 2;
+  }
+  .gl-lines i:nth-child(4) {
+    --i: 3;
+  }
+  .gl-lines i:nth-child(5) {
+    --i: 4;
+  }
+  .gl-lines i:nth-child(6) {
+    --i: 5;
+  }
+  .gl-lines i:nth-child(7) {
+    --i: 6;
+  }
+  @supports (animation-timeline: view()) {
+    .gl-item {
+      animation: gl-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes gl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes gl-slide {
+  from {
+    transform: translateX(-101%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes gl-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

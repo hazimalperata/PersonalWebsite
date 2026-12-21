@@ -2,5 +2,5 @@ import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/cn";
 
 export function Container({ className, ...props }: ComponentPropsWithoutRef<"div">) {
-  return <div className={cn("mx-auto w-full max-w-[var(--container-site)] px-4 md:px-6", className)} {...props} />;
+  return <div className={cn("mx-auto w-full max-w-[var(--container-site)] px-[var(--pad)]", className)} {...props} />;
 }

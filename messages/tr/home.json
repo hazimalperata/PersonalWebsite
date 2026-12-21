@@ -1,69 +1,80 @@
 {
   "name": "Hazim Alper Ata",
   "hero": {
-    "tag": "Ürün mühendisi · Bursa, Türkiye",
-    "line1": "En yüksek",
-    "line2": "standartta inşa edildi.",
-    "message": "Üstlendiğim her işe gerçek bir ürün gibi bakar, bugün nasıl yapılması gerekiyorsa öyle kurarım.",
-    "apps": "{count} uygulama App Store ve Google Play'de yayında",
-    "seeWork": "İşlere bak",
-    "contact": "İletişime geç",
-    "counter": "commit, {lanes} projede ({first}–{last})",
-    "scroll": "Kaydır"
-  },
-  "timeline": {
-    "title": "Bir nokta, bir commit.",
-    "caption": "Her nokta benim attığım bir commit; git'ten sayıldı.",
-    "legend": "Zaman çizelgesindeki projeler",
-    "commits": "{count} commit"
-  },
-  "proof": {
-    "heading": "Rakamlarla",
-    "apps": "uygulama App Store ve Google Play'de yayında",
-    "seller": "1likte satıcı panelinde {year} yılından beri commit",
-    "mobile": "1likte mobil uygulamasında commit",
-    "years": "yıldır canlıya yazılım çıkarıyorum"
-  },
-  "work": {
-    "heading": "Seçilmiş işler",
-    "caseStudy": "Proje sayfası",
-    "commits": "{count} commit",
-    "screenshot": "{title} uygulama ekran görüntüsü {n}",
-    "screenshotWide": "{title} ekran görüntüsü",
-    "clientNote": "Müşteri projesi · ekranlar henüz herkese açık değil",
-    "illustrationCaption": "Çizim · sistem özeti, ekran görüntüsü değil",
-    "illustrationAlt": "Telefon uygulaması, API ve personel paneli yan yana bağlı",
-    "illustration": {
-      "app": "Mobil uygulama",
-      "appNote": "poz cihazda",
-      "api": "API",
-      "apiNote": "NestJS · Postgres",
-      "panel": "Personel paneli",
-      "panelNote": "Next.js"
+    "location": "Bursa, Türkiye",
+    "title": "Sadece mobil uygulama yapmıyorum.",
+    "lead": "Sadece",
+    "after": "yapmıyorum.",
+    "phrases": {
+      "mobile": "mobil uygulama",
+      "web": "web sitesi",
+      "panels": "panel",
+      "systems": "backend sistemi",
+      "3d": "3D sahne",
+      "games": "oyun",
+      "tools": "masaüstü aracı"
     },
-    "stackLabel": "Teknolojiler",
-    "kind": {
-      "product": "Ürün",
-      "client": "Müşteri",
-      "startup": "Girişim",
-      "personal": "Kişisel"
-    },
-    "store": {
-      "appStore": "App Store",
-      "googlePlay": "Google Play"
+    "lede": "Bir uygulamaya, bir web sitesine, bir yönetim ekranına ya da hepsinin arkasındaki sisteme mi ihtiyacınız var? Fikirden yayına hepsini ben kuruyorum, ürün kararlarını da ben veriyorum.",
+    "intro": "Dijital ürünleri baştan sona kuruyorum: web, mobil ve arkalarındaki sistem.",
+    "ride": "Hatlarda gez",
+    "email": "Bana yaz",
+    "mapLabel": "Yaptığım işlerin hat haritası: yedi hat tek bir merkezde buluşuyor. Mobil uygulamalar, web siteleri, paneller ve gösterge tabloları, backend ve sistemler, 3D ve WebGL, oyunlar, masaüstü araçları ve açık kaynak. Her istasyon bir iş.",
+    "legendLabel": "Hatlar",
+    "tell": "Projenizi anlatın"
+  },
+  "range": {
+    "kick": "Kapsam",
+    "title": "Sizin için neler kurabilirim.",
+    "sub": "Yedi tür iş, her biri haritada bir hat. İhtiyacınıza en yakın olanı seçin.",
+    "needs": "Neye ihtiyacınız var?",
+    "hintRide": "Binmek için kaydırın.",
+    "hintList": "Sırayla gezin."
+  },
+  "ride": {
+    "mapLabel": "Hat ağının haritası. Tren, sağda görünen istasyonun hattını izler.",
+    "stage": "İstasyon",
+    "hub": "Merkez",
+    "backToHub": "Merkeze dönüş",
+    "eyebrow": {
+      "next": "Sıradaki durak",
+      "final": "Son durak",
+      "terminus": "Hattın sonu",
+      "change": "Merkezde aktarma"
     }
   },
-  "more": {
-    "tag": "Diğer işler",
-    "title": "Bunları da yaptım.",
-    "galleryTitle": "Fotoğraf galerisi",
-    "galleryLine": "Bir fotoğraf seçkisi."
+  "change": {
+    "eyebrow": "Burada aktarma",
+    "first": "İlk durak",
+    "need": "Aradığınız: {need}",
+    "live": "{line} hattına geçiliyor"
+  },
+  "panel": {
+    "caseStudy": "Proje sayfası",
+    "year": "Yıl",
+    "on": "Platform"
+  },
+  "table": {
+    "kick": "İşler",
+    "title": "Tüm istasyonlar.",
+    "sub": "Her iş, hat sırasıyla ve proje sayfasıyla birlikte.",
+    "ridden": "En son gezilen {line} hattı işaretli.",
+    "riddenNone": "En son gezdiğiniz hattın satırları işaretlenir.",
+    "noLink": "Herkese açık bağlantı yok",
+    "col": {
+      "line": "Hat",
+      "station": "İstasyon",
+      "kind": "Tür",
+      "year": "Yıl",
+      "status": "Durum",
+      "links": "Bağlantılar"
+    }
   },
   "ai": {
     "tag": "AI",
-    "title": "Yapay zekayı nasıl kullanıyorum",
-    "intro": "Geliştirirken yapay zeka kullanıyorum, geliştirdiğim ürünlerin bir kısmı da yapay zeka kullanıyor. Beni hızlandırıyor ama çıtayı düşürmüyor.",
-    "productsLabel": "Ürünlerimde yapay zeka",
+    "heading": "Yapay zekâyla nasıl çalışıyorum.",
+    "intro": "Daha hızlı kurmak için yapay zekâ kullanıyorum, kurduğum ürünlerin bir kısmı da yapay zekâ kullanıyor. Hiçbir şey, yazılı bir plandan, ikinci bir incelemeden ve otomatik testlerden geçmeden yayına çıkmaz; son karar her zaman bende.",
+    "productsLabel": "Ürünlerimde yapay zekâ",
+    "seeStation": "İstasyonu gör",
     "products": {
       "dremly": {
         "name": "Dremly",
@@ -75,40 +86,56 @@
       },
       "rommer": {
         "name": "Rommer için hareket analizi",
-        "line": "Hasta egzersiz yaparken cihaz, pozunu gerçek zamanlı analiz eder."
+        "line": "Hasta egzersiz yaparken cihaz, duruşunu gerçek zamanlı analiz eder."
       }
     },
-    "lead": "Kendi Claude Code düzenimi kurdum ve gerçek projelerde üzerinde çalışmaya devam ediyorum.",
-    "stepsLabel": "Yapay zekayla çalışma biçimim",
+    "lead": "Yapay zekâ kodlama yardımcısıyla çalışmak için kendi düzenimi kurdum ve gerçek projelerde geliştirmeye devam ediyorum.",
+    "stepsLabel": "Yapay zekâyla çalışma biçimim",
     "steps": {
       "spec": {
-        "title": "Önce spesifikasyon",
-        "line": "Her özellik, tek satır kod yazılmadan önce yazılı bir spesifikasyon ve görev planıyla başlar."
+        "title": "Önce yazılı plan",
+        "line": "Her özellik, tek satır kod yazılmadan önce yazılı bir planla başlar.",
+        "tech": "Spesifikasyon ve görev planı."
       },
       "agents": {
-        "title": "Ekip gibi ajanlar",
-        "line": "Kodlama ajanları bağımsız görevler üzerinde paralel çalışır, her biri kendi dalında."
+        "title": "Paralel çalışan yardımcılar",
+        "line": "Yapay zekâ yardımcıları bağımsız görevler üzerinde aynı anda çalışır, her biri kodun kendi kopyasında.",
+        "tech": "Claude Code düzenimde kodlama ajanları, her biri ayrı bir git dalında."
       },
       "review": {
         "title": "Bağımsız inceleme",
-        "line": "Her görevi ayrı bir inceleyici hem spesifikasyona hem kaliteye göre kontrol eder. Son kararı ben veririm."
+        "line": "Her görevi ayrı bir inceleyici hem plana hem kaliteye göre kontrol eder. Son kararı ben veririm.",
+        "tech": "Önce spesifikasyona uyum, sonra kod kalitesi incelemesi."
       },
       "gates": {
-        "title": "Güven değil, kapı",
-        "line": "Tip denetimi, lint, birim ve uçtan uca testler geçmeden hiçbir şey birleştirilmez ya da yayınlanmaz."
+        "title": "Testsiz yayın yok",
+        "line": "Otomatik kontroller ve testler geçmeden hiçbir değişiklik ürüne girmez.",
+        "tech": "Tip denetimi, lint, birim ve uçtan uca testler; birleştirmeden ve yayından önce."
       }
     }
   },
+  "legend": {
+    "kick": "Yetenekler ve deneyim",
+    "title": "Harita anahtarı.",
+    "capabilities": "Hatlar ve üzerinde çalıştıkları teknolojiler"
+  },
   "experience": {
     "tag": "Deneyim",
-    "title": "Çalıştığım yerler.",
-    "present": "Günümüz",
-    "timelineLabel": "Deneyim yılları"
+    "present": "Günümüz"
   },
   "contact": {
     "tag": "İletişim",
-    "title": "Doğru kuralım.",
+    "heading": "Sıradaki durak: projeniz.",
+    "sub": "Neye ihtiyacınız olduğunu yazın: uygulama, web sitesi, yönetim ekranı ya da hepsinin arkasındaki sistem. Başlamak için birkaç cümle yeter.",
+    "next": "Hızlıca dönüyorum ve iletişime kendim geçiyorum. Çalışmalarımın çoğu tek seferlik projeler.",
     "cv": "CV'yi indir",
-    "elsewhere": "Başka yerlerde"
+    "elsewhere": "Başka yerlerde",
+    "facts": {
+      "available": "Yeni projeler için müsait",
+      "apps": "{count, plural, other {# uygulama App Store ve Google Play'de yayında}}",
+      "cto": "1likte CTO'su (teknik lider), {year} yılından beri",
+      "shipping": "{year} yılından beri canlıda çalışan yazılım geliştiriyorum",
+      "location": "Bursa, Türkiye merkezli"
+    }
   }
 }

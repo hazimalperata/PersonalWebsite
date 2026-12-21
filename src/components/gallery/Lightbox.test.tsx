@@ -14,8 +14,6 @@ vi.mock("motion/react", async (importOriginal) => ({
   useIsPresent: () => present,
 }));
 
-import type Lenis from "lenis";
-import { setLenis } from "@/components/signal/lenis";
 import { Lightbox } from "./Lightbox";
 
 const items = [
@@ -25,21 +23,17 @@ const items = [
 ];
 
 afterEach(() => {
-  setLenis(null);
   present = true;
   cleanup();
   document.body.style.overflow = "";
 });
 
 describe("Lightbox", () => {
-  it("pauses the page's smooth scroll while open and resumes it on close", () => {
-    const lenis = { stop: vi.fn(), start: vi.fn() };
-    setLenis(lenis as unknown as Lenis);
+  it("locks the page scroll while open and releases it on close", () => {
     const { unmount } = render(<Lightbox items={items} index={0} onClose={() => {}} onIndex={() => {}} />);
-    expect(lenis.stop).toHaveBeenCalledTimes(1);
-    expect(lenis.start).not.toHaveBeenCalled();
+    expect(document.body.style.overflow).toBe("hidden");
     unmount();
-    expect(lenis.start).toHaveBeenCalledTimes(1);
+    expect(document.body.style.overflow).toBe("");
   });
 
   it("names the dialog after the current photo and announces navigation", () => {

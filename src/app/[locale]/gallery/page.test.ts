@@ -12,7 +12,6 @@ vi.mock("next-intl/server", () => ({
 }));
 
 vi.mock("@/components/gallery/Gallery", () => ({ Gallery: () => null }));
-vi.mock("@/components/gallery/GalleryScene", () => ({ GalleryScene: () => null }));
 
 import { generateMetadata } from "./page";
 

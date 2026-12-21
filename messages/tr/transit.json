@@ -1,0 +1,174 @@
+{
+  "lines": {
+    "mobile": {
+      "name": "Mobil uygulamalar",
+      "need": "bir mobil uygulama",
+      "blurb": "iOS ve Android uygulamaları, ilk ekrandan mağaza yayınına kadar.",
+      "tag": "MOBİL UYGULAMALAR",
+      "tagShort": "MOBİL"
+    },
+    "web": {
+      "name": "Web siteleri",
+      "need": "bir web sitesi",
+      "blurb": "Ürün siteleri ve stüdyo portfolyoları, tasarlanıp sıfırdan kodlanmış.",
+      "tag": "WEB SİTELERİ",
+      "tagShort": "WEB"
+    },
+    "panels": {
+      "name": "Paneller ve gösterge tabloları",
+      "need": "bir yönetim paneli",
+      "blurb": "Bir işin üzerinde döndüğü paneller: ürünler, siparişler, kullanıcılar, analitik.",
+      "tag": "PANELLER VE\nGÖSTERGELER",
+      "tagShort": "PANELLER"
+    },
+    "systems": {
+      "name": "Backend ve sistemler",
+      "need": "komple bir sistem",
+      "blurb": "Uygulama, personel tarafı ve altındaki backend, tek bir sistem olarak kurulmuş.",
+      "tag": "BACKEND VE\nSİSTEMLER",
+      "tagShort": "SİSTEMLER"
+    },
+    "3d": {
+      "name": "3D ve WebGL",
+      "need": "bir 3D deneyim",
+      "blurb": "Tarayıcıda shader'lar, kameralar ve kaydırmayla ilerleyen sahneler.",
+      "tag": "3D VE WEBGL",
+      "tagShort": "3D"
+    },
+    "games": {
+      "name": "Oyunlar",
+      "need": "bir oyun",
+      "blurb": "Godot ile yapılmış, mobil ve masaüstü için 2D platform oyunu.",
+      "tag": "OYUNLAR",
+      "tagShort": "OYUN"
+    },
+    "tools": {
+      "name": "Masaüstü araçları ve açık kaynak",
+      "need": "bir araç",
+      "blurb": "Bir Windows widget'ı ve yayınlanmış bir React kütüphanesi.",
+      "tag": "MASAÜSTÜ ARAÇLARI\nVE AÇIK KAYNAK",
+      "tagShort": "ARAÇLAR"
+    }
+  },
+  "stations": {
+    "dremly": {
+      "short": "Dremly"
+    },
+    "posme": {
+      "short": "Posme"
+    },
+    "1likte-mobile-application": {
+      "short": "1likte Mobil"
+    },
+    "engelsiz-rota": {
+      "short": "Engelsiz Rota"
+    },
+    "wardrobe-app": {
+      "short": "Gardırop uygulaması"
+    },
+    "1likte-landing-page": {
+      "short": "1likte Web"
+    },
+    "duha-architects-website": {
+      "short": "DUHA Architects"
+    },
+    "1likte-seller-panel": {
+      "short": "Satıcı paneli"
+    },
+    "1likte-admin-panel": {
+      "short": "Yönetim paneli"
+    },
+    "rommer-movement-analysis": {
+      "short": "Hareket analizi"
+    },
+    "rommer-hospital-system": {
+      "short": "Hastane sistemi"
+    },
+    "the-pale-blue-dot": {
+      "short": "The Pale Blue Dot"
+    },
+    "adventures-of-the-knight": {
+      "short": "Adventures Of The Knight"
+    },
+    "lonesome": {
+      "short": "Lonesome"
+    },
+    "react-floating-windows": {
+      "short": "react-floating-windows"
+    }
+  },
+  "clips": {
+    "1likte-landing-page": "İmleç “Why 1likte” menüsünü açıyor, kartların üzerinden geçiyor, satıcı sayfasına atlıyor, özellik kartlarında aşağı kayıyor ve logodan ana sayfaya dönüyor",
+    "the-pale-blue-dot": "İmleç “Start Journey” düğmesine basıyor ve kamera geceleri ışıklı dünyanın üzerinden uçuyor; Türkiye, Kuzey Amerika, Asya, Afrika ve Güney Amerika'da duruyor, sonra uzaya doğru geri çekilmeye başlıyor",
+    "lonesome": "İmleç hap şeklindeki pencerede şarkıyı geçiyor, büyük formu açıyor, sesi kısıyor ve formu geri katlıyor",
+    "1likte-mobile-application": "1likte alışveriş uygulamasında ana akış indirim afişlerinin üzerinden kayıyor, hediyelik kategorisi açılıyor, bir lambanın ürün sayfası kaydırılıyor ve ana sayfaya dönmeden önce Mini sekmesi görünüyor",
+    "dremly": "Dremly uygulamasında kâğıt fenerlerden bir şehrin üzerinde uçma rüyasının yazılı yorumu baştan sona kaydırılıyor ve uygulamanın o rüya için ürettiği görselle bitiyor: fenerlerle aydınlanmış bir şehrin ve ışıktan bir nehrin üzerinde bir figür",
+    "engelsiz-rota": "Erişilebilir yerlerin işaretlendiği Bursa haritası; yakındaki yerler listesi yukarı çekilip kaydırılıyor, Botanik Park seçiliyor, erişilebilirlik notları ve ulaşım seçenekleri okunuyor",
+    "1likte-seller-panel": "Ürün, sipariş ve finans özetlerini gösteren satıcı paneli; ardından ürün tablosunda satırların üzerinden geçiliyor, tablo kaydırılıyor ve süzülüyor",
+    "1likte-admin-panel": "Satıcı, iade, ödeme, sipariş ve üye sayaçlarını gösteren yönetim paneli ana sayfası kaydırılıyor, kartların üzerinden geçiliyor ve yan menü açılıyor",
+    "adventures-of-the-knight": "Kırmızı tüylü miğferli piksel bir şövalye iki renkli platform bölümünde koşup zıplıyor, altın topluyor, hareketli platforma biniyor ve iki yeşil balçığı eziyor",
+    "react-floating-windows": "Sarı bir sahnedeki iki renkli yüzen pencere sürükleniyor, boyutlandırılıyor, kesik çizgili önizlemeyle köşeye yapıştırılıyor, öne getiriliyor, sonra büyütülüp eski hâline döndürülüyor",
+    "rommer-movement-analysis": "Çizim bir sahnenin kaydı: hasta evde telefonun karşısında egzersiz yapıyor, telefon tekrarları sayıyor; ardından küçük bir tren sonucu hastanenin sistemine ve fizyoterapistin paneline taşıyor, güncellenen program telefona geri dönüyor",
+    "posme": "Uygulama bir ruh hâli soruyor, kamera bir odaya açılıyor, canlı görüntünün üzerine arkadaşlarla bir masa için poz kılavuzu çiziliyor, sonra fotoğraf çekilip inceleme için gösteriliyor",
+    "rommer-hospital-system": "Uydurma demo verisiyle personel uygulaması: günün özeti, bekleyen onaylar listesi, randevu takvimi, diğer bölümlerin menüsü ve profil ekranı"
+  },
+  "map": {
+    "hub": "HAZIM ALPER ATA",
+    "title": "Hat ağı",
+    "lead": "Her istasyon ilgili işe bağlanır.",
+    "dialog": "Hat ağı haritası",
+    "close": "Kapat",
+    "closeLabel": "Haritayı kapat",
+    "stationLabel": "{line} hattı, {station} istasyonu",
+    "lineLabel": "{line} hattı"
+  },
+  "chrome": {
+    "range": "Kapsam",
+    "map": "Harita"
+  },
+  "media": {
+    "caption": "Çizim · sistem özeti, ekran görüntüsü değil",
+    "systemOverview": "{name} sistem özeti: {nodes}",
+    "nodeApp": "Mobil uygulama",
+    "nodeBackend": "Backend",
+    "nodePanel": "Personel paneli",
+    "subApp": "iOS · Android",
+    "subBackend": "API",
+    "subPanel": "Web",
+    "scene": {
+      "stepsLabel": "Hikâyenin adımları",
+      "stories": {
+        "movement-analysis": {
+          "aria": "Sistemin nasıl çalıştığı, altı kısa adımda: hasta telefonun karşısında egzersiz yapar, telefon sonucu hastanenin sistemine gönderir, fizyoterapist inceleyip karar verir, güncellenen program telefona döner.",
+          "titles": ["Evde", "Telefon takip eder", "Hastaneye gidiyor", "Dosyalanır, karşılaştırılır", "Karar bir kişide", "Hastaya geri döner"],
+          "beats": [
+            "Hasta, telefonun karşısında egzersiz yapar.",
+            "Her tekrarı sayar, duruş bozulduğunda sesli uyarır.",
+            "Telefon sonucu hastaneye gönderir.",
+            "Hastanenin sistemi seansı dosyalar ve önceki seanslarla karşılaştırır.",
+            "Fizyoterapist ilerlemeyi görür ve bir sonraki adıma karar verir.",
+            "Güncellenen program telefona ulaşır."
+          ],
+          "places": ["Evde", "Hastanenin sistemi", "Fizyoterapistin ekranı"]
+        },
+        "hospital-system": {
+          "aria": "Bir izin talebinin nasıl işlediği, altı kısa adımda: personel telefonundan izin ister, hastanenin sistemi kimin hangi sırayla onaylayacağını belirler, önce birinci sonra ikinci yönetici onaylar ve personel sonucu telefonunda görür.",
+          "caption": "Personel uygulamasının ekranlarıyla çizim · uydurma demo verisi",
+          "titles": ["Bir talep", "Sistem kontrol eder", "Doğru kişiye", "Onaylanır ve kaydedilir", "İkinci onay", "Telefona dönüş"],
+          "beats": [
+            "Bir personel telefonundan izin ister.",
+            "Hastanenin sistemi kimin, hangi sırayla onaylaması gerektiğini belirler.",
+            "Bekleyen talebi yalnızca ilk yönetici görür.",
+            "Yönetici onaylar. Sistem kimin ve ne zaman onayladığını kaydeder, talebi bir sonraki kişiye iletir.",
+            "Sıradaki yönetici onaylar ve talep sonuçlanır.",
+            "Personel, iznin onaylandığını telefonunda görür."
+          ],
+          "places": ["Bir personelin telefonu", "Hastanenin sistemi", "Yöneticilerin ekranları"]
+        }
+      }
+    },
+    "screenAlt": "{name} ekranı",
+    "sceneCaption": "Çizim · sistemin nasıl çalıştığı, ekran kaydı değil",
+    "sampleCaption": "Örnek veri"
+  }
+}

@@ -3,9 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 
 let motion = true;
-vi.mock("@/components/signal/useMotionEnabled", () => ({ useMotionEnabled: () => motion }));
+let wide = true;
+vi.mock("@/lib/useMotionEnabled", () => ({ useMotionEnabled: () => motion }));
 
-import { Clip } from "./Clip";
+vi.mock("@/lib/useWideViewport", () => ({ useWideViewport: () => wide, WIDE_MIN: 900 }));
+
+import { Clip, PhoneClip } from "./Clip";
 
 type Report = (entries: Array<{ isIntersecting: boolean }>) => void;
 let report: Report | null = null;
@@ -95,5 +98,44 @@ describe("Clip", () => {
     expect(report).toBeNull();
     expect(play).not.toHaveBeenCalled();
     expect(video.controls).toBe(true);
+  });
+});
+
+describe("PhoneClip", () => {
+  beforeEach(() => {
+    motion = true;
+    wide = true;
+    report = null;
+    vi.stubGlobal("IntersectionObserver", FakeObserver);
+  });
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+  const renderPhone = () => render(<PhoneClip src="/demo.mp4" poster="/demo.webp" width="432" height="960" label="The app" />);
+
+  it("on a wide viewport plays only while on screen, in a frame that keeps the file's proportions", () => {
+    const { container } = renderPhone();
+    const video = screen.getByLabelText<HTMLVideoElement>("The app");
+    const { play, pause } = fakePlayback(video);
+    expect(video.getAttribute("preload")).toBe("none");
+    expect(container.querySelector("[data-phone-clip] > div")?.getAttribute("style")).toContain("aspect-ratio: 0.45");
+    report?.([{ isIntersecting: true }]);
+    expect(play).toHaveBeenCalledTimes(1);
+    report?.([{ isIntersecting: false }]);
+    expect(pause).toHaveBeenCalledTimes(1);
+  });
+
+  it("on a narrow viewport there is no video element at all, so nothing can be requested", () => {
+    wide = false;
+    const { container } = renderPhone();
+    expect(container.querySelector("video")).toBeNull();
+    expect(report).toBeNull();
+  });
+
+  it("never starts by itself with reduced motion", () => {
+    motion = false;
+    renderPhone();
+    expect(report).toBeNull();
   });
 });

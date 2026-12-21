@@ -1,0 +1,174 @@
+{
+  "lines": {
+    "mobile": {
+      "name": "Mobile apps",
+      "need": "a mobile app",
+      "blurb": "iOS and Android apps, from the first screen to the store release.",
+      "tag": "MOBILE APPS",
+      "tagShort": "MOBILE"
+    },
+    "web": {
+      "name": "Websites",
+      "need": "a website",
+      "blurb": "Product sites and studio portfolios, designed and built.",
+      "tag": "WEBSITES",
+      "tagShort": "WEB"
+    },
+    "panels": {
+      "name": "Panels & dashboards",
+      "need": "an admin panel",
+      "blurb": "The panels a business runs on: products, orders, users, analytics.",
+      "tag": "PANELS &\nDASHBOARDS",
+      "tagShort": "PANELS"
+    },
+    "systems": {
+      "name": "Backend & systems",
+      "need": "a whole system",
+      "blurb": "The app, the staff side and the backend under them, built as one system.",
+      "tag": "BACKEND &\nSYSTEMS",
+      "tagShort": "SYSTEMS"
+    },
+    "3d": {
+      "name": "3D & WebGL",
+      "need": "a 3D experience",
+      "blurb": "Shaders, cameras and scroll-driven scenes in the browser.",
+      "tag": "3D & WEBGL",
+      "tagShort": "3D"
+    },
+    "games": {
+      "name": "Games",
+      "need": "a game",
+      "blurb": "A 2D platformer in Godot, built for mobile and desktop.",
+      "tag": "GAMES",
+      "tagShort": "GAMES"
+    },
+    "tools": {
+      "name": "Desktop tools & open source",
+      "need": "a tool",
+      "blurb": "A Windows widget and a published React library.",
+      "tag": "DESKTOP TOOLS &\nOPEN SOURCE",
+      "tagShort": "TOOLS"
+    }
+  },
+  "stations": {
+    "dremly": {
+      "short": "Dremly"
+    },
+    "posme": {
+      "short": "Posme"
+    },
+    "1likte-mobile-application": {
+      "short": "1likte Mobile"
+    },
+    "engelsiz-rota": {
+      "short": "Engelsiz Rota"
+    },
+    "wardrobe-app": {
+      "short": "Wardrobe app"
+    },
+    "1likte-landing-page": {
+      "short": "1likte Web"
+    },
+    "duha-architects-website": {
+      "short": "DUHA Architects"
+    },
+    "1likte-seller-panel": {
+      "short": "Seller Panel"
+    },
+    "1likte-admin-panel": {
+      "short": "Admin Panel"
+    },
+    "rommer-movement-analysis": {
+      "short": "Movement analysis"
+    },
+    "rommer-hospital-system": {
+      "short": "Hospital system"
+    },
+    "the-pale-blue-dot": {
+      "short": "The Pale Blue Dot"
+    },
+    "adventures-of-the-knight": {
+      "short": "Adventures Of The Knight"
+    },
+    "lonesome": {
+      "short": "Lonesome"
+    },
+    "react-floating-windows": {
+      "short": "react-floating-windows"
+    }
+  },
+  "clips": {
+    "1likte-landing-page": "The pointer opens the Why 1likte menu, glides over its cards, jumps to the seller page, scrolls through the feature cards and returns to the home page through the logo",
+    "the-pale-blue-dot": "The pointer presses Start Journey and the camera flies over the night-lit globe, stopping on Türkiye, North America, Asia, Africa and South America before it begins to pull back into space",
+    "lonesome": "The pointer skips a track on the pill, opens the large form, turns the volume down and folds it back",
+    "1likte-mobile-application": "In the 1likte shopping app the home feed scrolls past sale banners, a gift category opens, a lamp's product page is scrolled, and the Mini tab is shown before returning home",
+    "dremly": "In the Dremly app a written reading of a dream about flying over a city of paper lanterns is scrolled from top to bottom, ending on the image the app generated for it: a figure above a lantern-lit city and a river of light",
+    "engelsiz-rota": "A map of Bursa with markers for accessible places; the list of nearby places is pulled up and scrolled, Botanik Park is chosen, and its accessibility notes and travel options are read",
+    "1likte-seller-panel": "A seller dashboard with product, order and finance summaries, followed by a product table that is hovered, scrolled and filtered",
+    "1likte-admin-panel": "An admin home page with counters for sellers, refunds, payments, orders and members is scrolled and hovered, and a sidebar menu expands",
+    "adventures-of-the-knight": "A pixel-art knight in a red-plumed helmet runs and jumps through two colourful platform levels, collecting coins, riding a moving platform and stomping two green slimes",
+    "react-floating-windows": "Two colourful floating windows on a yellow stage are dragged, resized, snapped into a corner with a dashed preview, brought to the front, then maximised and restored",
+    "rommer-movement-analysis": "A recording of an illustrated scene: a patient exercises in front of a phone at home while the phone counts the repetitions, then a small train carries the result to the hospital's system and on to the physiotherapist's panel, and the updated programme comes back to the phone",
+    "posme": "The app asks for a mood, the camera opens on a room, a pose guide for a table with friends is drawn over the live view, then a photo is taken and shown for review",
+    "rommer-hospital-system": "The staff app with invented demo data: the day's overview, the list of approvals waiting, the appointment calendar, the menu of other sections and the profile screen"
+  },
+  "map": {
+    "hub": "HAZIM ALPER ATA",
+    "title": "The network",
+    "lead": "Every station links to its work.",
+    "dialog": "Network map",
+    "close": "Close",
+    "closeLabel": "Close map",
+    "stationLabel": "{line} line, station {station}",
+    "lineLabel": "{line} line"
+  },
+  "chrome": {
+    "range": "Range",
+    "map": "Map"
+  },
+  "media": {
+    "caption": "Illustration · system overview, not a screenshot",
+    "systemOverview": "System overview of {name}: {nodes}",
+    "nodeApp": "Mobile app",
+    "nodeBackend": "Backend",
+    "nodePanel": "Staff panel",
+    "subApp": "iOS · Android",
+    "subBackend": "API",
+    "subPanel": "Web",
+    "scene": {
+      "stepsLabel": "Steps of the story",
+      "stories": {
+        "movement-analysis": {
+          "aria": "How the system works, in six short steps: a patient exercises in front of a phone, the phone sends the result to the hospital's system, a physiotherapist reviews it and decides, and the updated programme returns to the phone.",
+          "titles": ["At home", "The phone follows", "Sent to the hospital", "Filed and checked", "A person decides", "Back to the patient"],
+          "beats": [
+            "The patient exercises in front of the phone.",
+            "It counts each repetition and speaks up when the form slips.",
+            "The phone sends the result to the hospital.",
+            "The hospital's system files the session and compares it with the earlier ones.",
+            "The physiotherapist sees the progress and chooses the next step.",
+            "The updated programme arrives on the phone."
+          ],
+          "places": ["At home", "The hospital's system", "The physiotherapist's screen"]
+        },
+        "hospital-system": {
+          "aria": "How a leave request works, in six short steps: a staff member asks for leave on their phone, the hospital's system works out who has to approve and in what order, the first and then the second manager approve, and the staff member sees the result on their phone.",
+          "caption": "Illustration with screens of the staff app · invented demo data",
+          "titles": ["A request", "The system checks", "To the right person", "Approved, and recorded", "The second approval", "Back to the phone"],
+          "beats": [
+            "A staff member asks for leave on their phone.",
+            "The hospital's system works out who has to approve, and in what order.",
+            "Only the first manager sees it waiting.",
+            "The manager approves. The system notes who and when, and passes it on.",
+            "The next manager approves and the request is settled.",
+            "The staff member sees that the leave is approved."
+          ],
+          "places": ["A staff member's phone", "The hospital's system", "The managers' screens"]
+        }
+      }
+    },
+    "screenAlt": "{name} screen",
+    "sceneCaption": "Illustration · how the system works, not a screen recording",
+    "sampleCaption": "Sample data"
+  }
+}

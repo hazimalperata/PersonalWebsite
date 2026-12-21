@@ -2,18 +2,21 @@
 title: "Dremly"
 publishedAt: "2026-09-14"
 year: "2026"
-summary: "iOS ve Android için bir rüya günlüğü. Rüyanı yazar ya da sesle anlatırsın; uygulama yorumlar, görselleştirir ve hangi sembollerin tekrar ettiğini gösterir."
+summary: "iOS ve Android için bir rüya günlüğü. Rüyayı yazarsınız ya da sesle anlatırsınız; uygulama yorumlar, görselleştirir ve hangi sembollerin tekrar ettiğini gösterir. App Store ve Google Play'de yayında."
 images:
   - "/images/projects/dremly/dremly.webp"
   - "/images/projects/dremly/dremly-1.webp"
   - "/images/projects/dremly/dremly-2.webp"
 link: "https://apps.apple.com/us/app/dremly-ai-dream-interpreter/id6789938567"
 status: "completed"
-role: "Mobil geliştirici"
+role: "Mobil uygulama, backend ve yönetim paneli"
 stack:
   - "Expo"
   - "React Native"
   - "TypeScript"
+  - "NestJS"
+  - "PostgreSQL"
+  - "Next.js"
 featured: true
 order: 1
 kind: "product"
@@ -24,12 +27,11 @@ storeLinks:
   - store: "googlePlay"
     href: "https://play.google.com/store/apps/details?id=com.rulead.dremly"
 portraitImages: true
-signal: "dremly"
 ---
 
 ## Genel bakış
 
-Dremly, iOS ve Android için bir rüya günlüğü. Mobil uygulamayı geliştirip yayına alıyorum.
+Dremly, iOS ve Android için bir rüya günlüğü. Mobil uygulamayı geliştirip yayına alıyorum; arkasındakilerin çoğunu da ben kuruyorum: backend, ekibin ürünü yönettiği yönetim paneli ve web sitesi.
 
 Ana ekran bir sohbet gibi çalışıyor. Rüyanı yazıyor ya da mikrofona anlatıyorsun, yorum aynı konuşmanın içinde yazıldıkça beliriyor. Gerisi bu ekrandan başlıyor.
 
@@ -45,11 +47,19 @@ Ana ekran bir sohbet gibi çalışıyor. Rüyanı yazıyor ya da mikrofona anlat
 - **Hesap ve planlar**: Google, Apple ya da e-postayla giriş. Başlangıçta ücretsiz krediler, sonrasında Premium abonelikler. Hesabını ve verilerini uygulamanın içinden silebilirsin.
 - **Diller ve temalar**: Dokuz dil, açık ve koyu tema.
 
+## Uygulamanın arkası
+
+- **Backend**: Uygulamanın konuştuğu servis. Hesapları ve rüyaları tutar, yorumları üretir, görsel ve video işlerini arka planda yürütür; uygulama bunları beklemez.
+- **Yönetim paneli**: Ekibin ürünü günlük olarak yönettiği ekran.
+- **Web sitesi**: Uygulamanın herkese açık sitesi.
+
 ## Kullanılan teknolojiler
 
 - **Expo ve React Native**, gezinme için Expo Router
 - **TypeScript**
 - Stil için **NativeWind**
+- Backend için **NestJS ve PostgreSQL**
+- Yönetim paneli ve web sitesi için **Next.js**
 
 ## Yayın durumu
 

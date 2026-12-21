@@ -1,12 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ProjectMeta } from "./content";
 
-vi.mock("@/lib/signal/data", () => ({
-  laneTotal: (id: string) => ({ seller: 1700, mobile: 906 })[id] ?? 0,
-  laneRange: (id: string) =>
-    ({ seller: { first: "2022-11-25", last: "2026-10-16" }, mobile: { first: "2025-05-21", last: "2026-10-16" } })[id] ?? null,
-}));
-
 import { formatProof, getProofFacts } from "./proof";
 
 function project(slug: string, stores: Array<"appStore" | "googlePlay">): ProjectMeta {
@@ -29,7 +23,6 @@ function project(slug: string, stores: Array<"appStore" | "googlePlay">): Projec
     platforms: [],
     storeLinks: stores.map((store) => ({ store, href: `https://example.com/${slug}/${store}` })),
     portraitImages: false,
-    signal: null,
   };
 }
 
@@ -40,7 +33,7 @@ describe("getProofFacts", () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it("derives the four proof numbers from data", () => {
+  it("derives the proof numbers from data", () => {
     const both = ["appStore", "googlePlay"] as const;
     const facts = getProofFacts(
       [project("a", [...both]), project("b", [...both]), project("c", [...both]), project("d", ["appStore"])],
@@ -48,8 +41,6 @@ describe("getProofFacts", () => {
     );
     expect(facts).toEqual([
       { id: "apps", value: 3, suffix: "" },
-      { id: "seller", value: 1700, suffix: "+", sinceYear: 2022 },
-      { id: "mobile", value: 900, suffix: "+" },
       { id: "years", value: 6, suffix: "+" },
     ]);
   });

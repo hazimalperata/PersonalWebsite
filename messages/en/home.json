@@ -1,69 +1,80 @@
 {
   "name": "Hazim Alper Ata",
   "hero": {
-    "tag": "Product engineer · Bursa, Türkiye",
-    "line1": "Built to the",
-    "line2": "highest standard.",
-    "message": "I treat everything I take on as a real product and build it the way it should be built today.",
-    "apps": "{count, plural, one {# app is} other {# apps are}} live on the App Store and Google Play",
-    "seeWork": "See the work",
-    "contact": "Get in touch",
-    "counter": "commits across {lanes} projects, {first}–{last}",
-    "scroll": "Scroll"
-  },
-  "timeline": {
-    "title": "One point, one commit.",
-    "caption": "Every point is a commit I made, counted from git.",
-    "legend": "Projects on the timeline",
-    "commits": "{count} commits"
-  },
-  "proof": {
-    "heading": "In numbers",
-    "apps": "apps live on the App Store and Google Play",
-    "seller": "commits on the 1likte seller panel since {year}",
-    "mobile": "commits on the 1likte mobile app",
-    "years": "years shipping production software"
-  },
-  "work": {
-    "heading": "Selected work",
-    "caseStudy": "Case study",
-    "commits": "{count} commits",
-    "screenshot": "{title} app screenshot {n}",
-    "screenshotWide": "{title} screenshot",
-    "clientNote": "Client project · screens not public yet",
-    "illustrationCaption": "Illustration · system overview, not a screenshot",
-    "illustrationAlt": "Phone app, API and staff panel connected in a row",
-    "illustration": {
-      "app": "Mobile app",
-      "appNote": "pose on device",
-      "api": "API",
-      "apiNote": "NestJS · Postgres",
-      "panel": "Staff panel",
-      "panelNote": "Next.js"
+    "location": "Bursa, Türkiye",
+    "title": "I don’t only build mobile apps.",
+    "lead": "I don’t only build",
+    "after": ".",
+    "phrases": {
+      "mobile": "mobile apps",
+      "web": "websites",
+      "panels": "dashboards",
+      "systems": "backend systems",
+      "3d": "3D scenes",
+      "games": "games",
+      "tools": "desktop tools"
     },
-    "stackLabel": "Stack",
-    "kind": {
-      "product": "Product",
-      "client": "Client",
-      "startup": "Startup",
-      "personal": "Personal"
-    },
-    "store": {
-      "appStore": "App Store",
-      "googlePlay": "Google Play"
+    "lede": "Need an app, a website, a management screen or the system behind them? I build all of it, from idea to the live product, and I make the product decisions too.",
+    "intro": "I build digital products end to end: web, mobile and the system behind them.",
+    "ride": "Ride the lines",
+    "email": "Email me",
+    "mapLabel": "Transit-style map of my range: seven lines meet at one hub. Mobile apps, websites, panels and dashboards, backend and systems, 3D and WebGL, games, and desktop tools and open source. Each station is one piece of work.",
+    "legendLabel": "Lines",
+    "tell": "Tell me about your project"
+  },
+  "range": {
+    "kick": "The range",
+    "title": "What I can build for you.",
+    "sub": "Seven kinds of work, each one a line on the map. Pick the one closest to what you need.",
+    "needs": "What do you need?",
+    "hintRide": "Scroll to ride.",
+    "hintList": "Ride them in order."
+  },
+  "ride": {
+    "mapLabel": "Map of the network. The train follows the line of the station shown on the right.",
+    "stage": "Station",
+    "hub": "The hub",
+    "backToHub": "Back to the hub",
+    "eyebrow": {
+      "next": "Next stop",
+      "final": "Final stop",
+      "terminus": "Terminus",
+      "change": "Change at the hub"
     }
   },
-  "more": {
-    "tag": "More work",
-    "title": "Also built.",
-    "galleryTitle": "Photo gallery",
-    "galleryLine": "A set of photographs."
+  "change": {
+    "eyebrow": "Change here",
+    "first": "First stop",
+    "need": "Looking for: {need}",
+    "live": "Changing to the {line} line"
+  },
+  "panel": {
+    "caseStudy": "Case study",
+    "year": "Year",
+    "on": "On"
+  },
+  "table": {
+    "kick": "The work",
+    "title": "All stations.",
+    "sub": "Every piece of work, in line order, with its case study.",
+    "ridden": "The {line} line, ridden last, is marked.",
+    "riddenNone": "Rows of the line you ride last are marked.",
+    "noLink": "No public link",
+    "col": {
+      "line": "Line",
+      "station": "Station",
+      "kind": "Kind",
+      "year": "Year",
+      "status": "Status",
+      "links": "Links"
+    }
   },
   "ai": {
     "tag": "AI",
-    "title": "How I use AI",
-    "intro": "I use AI to build, and some of what I build uses AI. It makes me faster without lowering the bar.",
+    "heading": "How I work with AI.",
+    "intro": "I use AI to build faster, and some of what I build uses AI. Nothing ships until it has passed a written plan, a second review and automatic tests. The final decision is always mine.",
     "productsLabel": "AI in my products",
+    "seeStation": "See the station",
     "products": {
       "dremly": {
         "name": "Dremly",
@@ -78,37 +89,53 @@
         "line": "While the patient exercises, the device analyses their pose in real time."
       }
     },
-    "lead": "I built my own Claude Code setup and keep tuning it on real projects.",
+    "lead": "I built my own setup for working with an AI coding assistant, and I keep tuning it on real projects.",
     "stepsLabel": "How I work with AI",
     "steps": {
       "spec": {
-        "title": "Spec first",
-        "line": "Every feature starts as a written spec and a task plan before any code is written."
+        "title": "A written plan first",
+        "line": "Every feature starts as a written plan, before any code is written.",
+        "tech": "Spec and task plan."
       },
       "agents": {
-        "title": "Agents as a team",
-        "line": "Coding agents work on independent tasks in parallel, each on its own branch."
+        "title": "Assistants working in parallel",
+        "line": "AI assistants work on separate tasks at the same time, each in its own copy of the code.",
+        "tech": "Coding agents in my Claude Code setup, one git branch each."
       },
       "review": {
-        "title": "Independent review",
-        "line": "A separate reviewer checks each task against the spec and for quality. I make the final call."
+        "title": "An independent review",
+        "line": "A separate reviewer checks each task against the plan and for quality. I make the final call.",
+        "tech": "Checked against the spec, then reviewed for code quality."
       },
       "gates": {
-        "title": "Gates, not trust",
-        "line": "Type checks, lint, unit and end-to-end tests have to pass before anything is merged or shipped."
+        "title": "No release without tests",
+        "line": "Automatic checks and tests have to pass before a change goes into the product.",
+        "tech": "Type checks, lint, unit and end-to-end tests before merge or release."
       }
     }
   },
+  "legend": {
+    "kick": "Capabilities and experience",
+    "title": "The legend.",
+    "capabilities": "Lines and the stack they run on"
+  },
   "experience": {
     "tag": "Experience",
-    "title": "Where it was built.",
-    "present": "Present",
-    "timelineLabel": "Years of experience"
+    "present": "Present"
   },
   "contact": {
     "tag": "Contact",
-    "title": "Let's build it properly.",
+    "heading": "Next stop: your project.",
+    "sub": "Tell me what you need: the app, the site, the management screen or the system under them. A few sentences are enough to start.",
+    "next": "I reply quickly and get in touch myself. Most of my work is one-off projects.",
     "cv": "Download CV",
-    "elsewhere": "Elsewhere"
+    "elsewhere": "Elsewhere",
+    "facts": {
+      "available": "Available for new projects",
+      "apps": "{count, plural, one {# app} other {# apps}} live on the App Store and Google Play",
+      "cto": "CTO (head of technology) of 1likte since {year}",
+      "shipping": "Shipping production software since {year}",
+      "location": "Based in Bursa, Türkiye"
+    }
   }
 }

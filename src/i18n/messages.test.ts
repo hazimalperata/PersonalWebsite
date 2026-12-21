@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const root = path.join(process.cwd(), "messages");
-const NAMESPACES = ["a11y", "footer", "gallery", "home", "locale", "meta", "nav", "notFound", "project", "signal"];
+const NAMESPACES = ["a11y", "footer", "gallery", "home", "locale", "meta", "nav", "notFound", "project", "transit"];
 
 // Brand and stack names that are the same in both languages.
 const SAME_IN_BOTH = new Set([
@@ -21,6 +21,23 @@ const SAME_IN_BOTH = new Set([
   "home.work.illustration.api",
   "home.work.illustration.apiNote",
   "home.work.illustration.panelNote",
+  "home.hero.location",
+  "transit.map.hub",
+  "transit.lines.web.tagShort",
+  "transit.lines.3d.tagShort",
+  "transit.media.subApp",
+  "transit.media.subBackend",
+  "transit.media.subPanel",
+  "transit.media.nodeBackend",
+  "transit.stations.dremly.short",
+  "transit.stations.posme.short",
+  "transit.stations.engelsiz-rota.short",
+  "transit.stations.1likte-landing-page.short",
+  "transit.stations.duha-architects-website.short",
+  "transit.stations.the-pale-blue-dot.short",
+  "transit.stations.adventures-of-the-knight.short",
+  "transit.stations.lonesome.short",
+  "transit.stations.react-floating-windows.short",
 ]);
 
 type Tree = { [k: string]: string | Tree };
@@ -69,11 +86,4 @@ describe("messages", () => {
       });
     });
   }
-
-  it("carries the keys the Signal engine reads", () => {
-    for (const locale of ["en", "tr"]) {
-      const s = load(locale, "signal");
-      for (const k of ["pointRatio", "illustration"]) expect(s[k], k).toBeTruthy();
-    }
-  });
 });

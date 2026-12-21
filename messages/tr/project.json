@@ -1,6 +1,5 @@
 {
   "back": "Tüm işler",
-  "more": "Diğer projeler",
   "role": "Rol",
   "link": "Ziyaret et",
   "status": "Durum",
@@ -15,11 +14,22 @@
     "startup": "Girişim",
     "personal": "Kişisel"
   },
-  "commits": "{count, plural, other {# commit}}",
-  "prev": "Önceki",
-  "next": "Sonraki",
   "englishOnly": "Bu sayfa yalnızca İngilizce.",
   "completed": "Tamamlandı",
   "inProgress": "Devam ediyor",
-  "planned": "Planlandı"
+  "planned": "Planlandı",
+  "type": "Tür",
+  "year": "Yıl",
+  "platforms": "Platformlar",
+  "facts": "Bilgiler",
+  "links": "Bağlantılar",
+  "nextStop": "Sonraki durak",
+  "changeHere": "Burada aktarma",
+  "previousStop": "Önceki durak",
+  "noLine": "Eski sürüm",
+  "cta": {
+    "ask": "Buna benzer bir şeye mi ihtiyacınız var?",
+    "link": "Yazın.",
+    "subject": "{project} hakkında"
+  }
 }

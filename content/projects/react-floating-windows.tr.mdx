@@ -1,0 +1,53 @@
+---
+title: "Açık Kaynak Kütüphane react-floating-windows"
+publishedAt: "2026-04-09"
+year: "2026"
+summary: "React için taşınabilir, yeniden boyutlandırılabilir, klavyeyle kullanılabilen, stilsiz yüzen pencereler ve bir pencere yöneticisi."
+images:
+  - "/images/projects/library/react-floating-windows.webp"
+link: "https://github.com/hazimalperata/react-floating-windows"
+status: "completed"
+role: "Geliştirici"
+stack:
+  - "React"
+  - "TypeScript"
+featured: false
+order: 99
+kind: "personal"
+platforms: ["Web"]
+---
+
+## Genel bakış
+
+react-floating-windows, bir React uygulamasına yüzen pencereler ve bunları yöneten bir pencere yöneticisi getirir. Web uygulamaları bir arayüz çerçevesine bağlı kalmadan masaüstü benzeri pencerelere sahip olabilsin diye sıfırdan yazdım.
+
+Pencereler stilsizdir: kütüphane davranışı üstlenir, görünümü size bırakır. Eski adı react-window-modals.
+
+[Canlı demoyu deneyebilir](https://hazimalperata.github.io/react-floating-windows/), [belgeleri](https://hazimalperata.github.io/react-floating-windows/docs/) ya da GitHub'daki [kodu](https://github.com/hazimalperata/react-floating-windows) okuyabilirsiniz.
+
+## Neler var
+
+- Başlık çubuğundan sürüklenen pencereler.
+- Sekiz kenar ve köşeden yeniden boyutlandırma: fare, dokunma ya da kalem.
+- Klavye kontrolü: ok tuşları pencereyi taşır, Shift ile ok tuşları boyutunu değiştirir, F6 pencereler arasında dolaştırır.
+- Bir pencere taşındığında, boyutlandığında ya da durumu değiştiğinde ekran okuyuculara duyuru.
+- Pencere durumları: küçült, büyüt, geri al ve kapat.
+- Üst üste dizilme ve her zaman üstte duran pencereler.
+- Alanın kenarlarına, diğer pencerelere ve bir ızgaraya, ayrıca yarım ve çeyrek bölümlere yapışma; sürüklerken önizlemeyle.
+- Odak yönetimi: pencere açılınca odak içeri girer, kapanınca geri döner.
+- Yerleşimin kalıcı olması: ister depolamaya, ister kendi state'inizden kontrol edilerek.
+- Stilsiz parçalar: durum data öznitelikleri ve CSS değişkenleri olarak verilir, `render` prop'u ile kendi elemanınızı çizebilirsiniz.
+
+## Nelerle yapıldı
+
+- React 18 ve 19
+- TypeScript
+- React'siz bir çekirdek giriş noktası
+- Sunucu tarafı render ve Server Components desteği
+- Yalnızca ESM, çalışma zamanı bağımlılığı yok
+
+## Ne öğrendim
+
+Çekirdek zorluk, imleç hızlı hareket ederken sürüklemeyi ve yeniden boyutlandırmayı akıcı tutmaktı; bir de her şeyin yalnız fareyle değil, klavyeyle ve ekran okuyucularla da çalışmasını sağlamaktı. Stilsiz, tamamen başsız (headless) bir sistem yazmak React, state yönetimi ve DOM performansı hakkında çok şey öğretti.
+
+Kod [GitHub](https://github.com/hazimalperata/react-floating-windows) üzerinde ve katkıya açık.

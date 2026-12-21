@@ -3,7 +3,6 @@ import { rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getProject, getProjectSlugs, getProjects } from "./content";
-import { laneTotal, type LaneId } from "@/lib/signal/data";
 
 const ENGLISH_PROJECT_COUNT = readdirSync(path.join(process.cwd(), "content", "projects")).filter((f) =>
   f.endsWith(".en.mdx"),
@@ -27,7 +26,8 @@ describe("content", () => {
   });
 
   it("falls back to English when Turkish is missing", async () => {
-    const p = await getProject("react-window-modals", "tr");
+    // the retired landing page is the one project without a Turkish file
+    const p = await getProject("1likte-landing-page-old", "tr");
     expect(p?.meta.fallback).toBe(true);
     expect(p?.meta.locale).toBe("en");
   });
@@ -68,7 +68,7 @@ describe("content", () => {
   });
 });
 
-describe("Living Signal content model", () => {
+describe("content model", () => {
   const FEATURED = [
     "dremly",
     "posme",
@@ -77,23 +77,19 @@ describe("Living Signal content model", () => {
     "1likte-seller-panel",
   ];
 
-  it("features exactly the chosen five, in order, each tied to a lane with commits", async () => {
+  it("features exactly the chosen five, in order", async () => {
     const list = await getProjects("en");
     const featured = list.filter((p) => p.featured);
     expect(featured.map((p) => p.slug)).toEqual(FEATURED);
     expect(featured.map((p) => p.order)).toEqual([1, 2, 3, 4, 5]);
-    for (const p of featured) {
-      expect(p.signal).not.toBeNull();
-      expect(laneTotal(p.signal as LaneId)).toBeGreaterThan(0);
-    }
   });
 
-  it("applies defaults and rejects an unknown signal lane", async () => {
+  it("applies defaults to a file that has only a title", async () => {
     const file = path.join(process.cwd(), "content", "projects", "zz-defaults.en.mdx");
-    await writeFile(file, '---\ntitle: "x"\nsignal: "nonsense"\n---\n\nbody\n');
+    await writeFile(file, '---\ntitle: "x"\n---\n\nbody\n');
     try {
       const p = await getProject("zz-defaults", "en");
-      expect(p?.meta).toMatchObject({ kind: "personal", platforms: [], storeLinks: [], portraitImages: false, signal: null });
+      expect(p?.meta).toMatchObject({ kind: "personal", platforms: [], storeLinks: [], portraitImages: false });
     } finally {
       await rm(file, { force: true });
     }
@@ -109,7 +105,7 @@ describe("Living Signal content model", () => {
   });
 
   it("marks the two library and game projects completed", async () => {
-    for (const slug of ["react-window-modals", "adventures-of-the-knight"]) {
+    for (const slug of ["react-floating-windows", "adventures-of-the-knight"]) {
       expect((await getProject(slug, "en"))?.meta.status).toBe("completed");
     }
   });

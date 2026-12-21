@@ -1,0 +1,53 @@
+---
+title: "Open Source Library react-floating-windows"
+publishedAt: "2026-04-09"
+year: "2026"
+summary: "Movable, resizable, keyboard-accessible floating windows for React, unstyled, with a window manager."
+images:
+  - "/images/projects/library/react-floating-windows.webp"
+link: "https://github.com/hazimalperata/react-floating-windows"
+status: "completed"
+role: "Developer"
+stack:
+  - "React"
+  - "TypeScript"
+featured: false
+order: 99
+kind: "personal"
+platforms: ["Web"]
+---
+
+## Overview
+
+react-floating-windows gives a React app floating windows and a window manager to run them. I wrote it from scratch so that a web app can have desktop-like windows without being tied to a UI framework.
+
+The windows are unstyled: the library handles behaviour and leaves the look to you. It used to be called react-window-modals.
+
+[Try the live demo](https://hazimalperata.github.io/react-floating-windows/), read [the docs](https://hazimalperata.github.io/react-floating-windows/docs/) or [the code](https://github.com/hazimalperata/react-floating-windows) on GitHub.
+
+## What it has
+
+- Windows you drag by the title bar.
+- Resizing from eight edges and corners, with mouse, touch or pen.
+- Keyboard control: the arrow keys move a window, Shift with the arrows resizes it, and F6 cycles between windows.
+- Screen reader announcements when a window moves, resizes or changes state.
+- Window states: minimise, maximise, restore and close.
+- Stacking and always-on-top windows.
+- Snapping to the edges of the area, to other windows and to a grid, plus halves and quarters, with a preview while you drag.
+- Focus management: focus moves in when a window opens and back when it closes.
+- Layout persistence, either to storage or controlled from your own state.
+- Unstyled parts: state is exposed as data attributes and CSS variables, and a `render` prop lets you draw your own element.
+
+## Built with
+
+- React 18 and 19
+- TypeScript
+- A React-free core entry point
+- Server-side rendering and Server Components supported
+- ESM only, with no runtime dependencies
+
+## What I learned
+
+Keeping drag and resize smooth while the pointer moves quickly was the core challenge, and so was making all of it work from the keyboard and for screen readers, not only with a mouse. Writing a fully headless system taught me a lot about React, state management and DOM performance.
+
+The code is on [GitHub](https://github.com/hazimalperata/react-floating-windows) and open to contributions.

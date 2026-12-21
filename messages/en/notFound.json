@@ -1,5 +1,6 @@
 {
-  "title": "This page drifted off orbit.",
-  "lead": "The page you were looking for isn't here. You can head back home below.",
-  "home": "Back home"
+  "title": "This station does not exist.",
+  "lead": "The page you were looking for is not on the map. Pick a station below, or head back to the hub.",
+  "home": "Back home",
+  "mapLabel": "Map of every line and station"
 }

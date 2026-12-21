@@ -3,8 +3,9 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/gallery/Gallery";
-import { GalleryScene } from "@/components/gallery/GalleryScene";
 import { Container } from "@/components/ui/Container";
+import { lineDefs } from "@/data/lines";
+import "@/components/gallery/gallery.css";
 import { routing } from "@/i18n/routing";
 
 const languages = { en: "/gallery", tr: "/tr/gallery", "x-default": "/gallery" };
@@ -36,13 +37,21 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/galle
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "gallery" });
   return (
-    <div className="relative z-10 pb-24 pt-32 md:pb-32 md:pt-40">
-      <GalleryScene />
-      <Container>
-        <h1 className="font-display text-4xl font-semibold md:text-6xl">{t("title")}</h1>
-        <p className="mt-4 mb-12 max-w-xl text-lg text-fg-2 md:mb-16">{t("intro")}</p>
+    <article className="gl-page">
+      <header className="gl-sign">
+        <Container className="gl-sign-in">
+          <h1 className="gl-title tn-disp">{t("title")}</h1>
+          <p className="gl-intro">{t("intro")}</p>
+        </Container>
+        <div className="gl-lines" aria-hidden="true">
+          {lineDefs.map((l) => (
+            <i key={l.id} style={{ background: l.color }} />
+          ))}
+        </div>
+      </header>
+      <Container className="gl-body">
         <Gallery />
       </Container>
-    </div>
+    </article>
   );
 }

@@ -7,7 +7,7 @@ import type notFound from "./messages/en/notFound.json";
 import type footer from "./messages/en/footer.json";
 import type locale from "./messages/en/locale.json";
 import type a11y from "./messages/en/a11y.json";
-import type signal from "./messages/en/signal.json";
+import type transit from "./messages/en/transit.json";
 
 declare module "next-intl" {
   interface AppConfig {
@@ -21,7 +21,7 @@ declare module "next-intl" {
       footer: typeof footer;
       locale: typeof locale;
       a11y: typeof a11y;
-      signal: typeof signal;
+      transit: typeof transit;
     };
     Locale: "en" | "tr";
   }

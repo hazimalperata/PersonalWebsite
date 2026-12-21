@@ -5,8 +5,9 @@ Vaka sayfaları `content/projects/` altındaki MDX dosyalarından gelir.
 ## Yeni proje eklemek
 
 1. `content/projects/<slug>.en.mdx` dosyasını oluştur. `<slug>` küçük harf ve tire içerir, adres olur (`/work/<slug>`).
-2. İstersen aynı klasöre `<slug>.tr.mdx` ekle. Türkçe dosya yoksa İngilizce gösterilir ve sayfada "Bu sayfa İngilizce" notu çıkar.
-3. Frontmatter alanları (iki dilde de aynı olmalı):
+2. Projeyi bir hatta bağla: `src/data/network.ts`, `src/components/transit/map.ts` (harita koordinatı) ve `messages/*/transit.json` (kısa etiket) için kök `README.md` içindeki "Adding a project" bölümüne bak. Bu üçü olmadan test kırılır.
+3. İstersen aynı klasöre `<slug>.tr.mdx` ekle. Türkçe dosya yoksa İngilizce gösterilir ve sayfada "Bu sayfa İngilizce" notu çıkar.
+4. Frontmatter alanları (iki dilde de aynı olmalı):
 
 | Alan | Açıklama |
 | --- | --- |
@@ -18,8 +19,11 @@ Vaka sayfaları `content/projects/` altındaki MDX dosyalarından gelir.
 | `status` | `completed`, `inProgress` veya `planned`. |
 | `role` | Projedeki rolün. |
 | `stack` | Kullanılan teknolojiler (liste). |
-| `featured` | `true` ise "Selected work" bölümünde çıkar. |
-| `order` | Öne çıkanlar arasındaki sıra (küçük olan önce). Öne çıkmayanlar için `99`. |
+| `featured` | `true` ise projeler listesinde öne alınır. |
+| `order` | Öne çıkanlar arasındaki sıra (küçük olan önce). Öne çıkmayanlar için `99`. Haritadaki sıra bundan bağımsızdır, `network.ts` belirler. |
+| `kind` | `product`, `client`, `startup` veya `personal`. |
+| `platforms` | Örn. `["iOS", "Android"]`. |
+| `storeLinks` | `{ store: appStore \| googlePlay, href }` listesi. |
 
 ## Görseller
 

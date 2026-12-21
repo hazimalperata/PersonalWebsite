@@ -1,0 +1,106 @@
+/* The live system scene: a 16:10 picture with one plain caption under it and six pips. The flat SVG sits under the canvas until the first frame. */
+.s3-root {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  background: var(--paper);
+  container-type: inline-size;
+  isolation: isolate;
+}
+.s3-box { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.s3-stage { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.s3-fb { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.s3-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; opacity: 0; }
+.s3-stage[data-ready] .s3-canvas { opacity: 1; }
+.s3-veil { position: absolute; inset: 0; background: var(--paper); opacity: 0; pointer-events: none; }
+.s3-stage[data-ready] .s3-fb { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .s3-canvas { transition: opacity 0.6s ease; }
+}
+
+/* where the story is: a small tag in the top-left corner (never projected, so never clipped) */
+.s3-places { position: absolute; left: 3cqw; top: 3cqw; pointer-events: none; }
+.s3-place {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  width: max-content;
+  max-width: 62cqw;
+  padding: 0.3em 0.8em 0.3em 0.6em;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--white, #fff);
+  color: var(--ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(12px, 2.6cqw, 16px);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+.s3-place::before { content: ""; flex: none; width: 0.7em; height: 0.7em; border-radius: 50%; background: #f47b00; border: 2px solid var(--ink); box-sizing: border-box; }
+/* static fallback: the place tags would need the animation to mean anything */
+.s3-root:not([data-live]) .s3-place { display: none; }
+
+/* the caption area keeps one height whatever the sentence (the station page reserves the same room for the clip) */
+.s3-root { --s3-cap: 132px; }
+.s3-cap { padding: 10px 14px 12px; color: var(--ink); min-height: var(--s3-cap); box-sizing: border-box; }
+.s3-beats { margin: 0; padding: 0; list-style: none; }
+.s3-beats li { display: block; }
+.s3-beats b {
+  display: block;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(15px, 3.4cqw, 20px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.s3-beats span {
+  display: block;
+  margin-top: 0.2em;
+  font-size: clamp(13px, 2.7cqw, 16px);
+  line-height: 1.35;
+  color: var(--mute);
+}
+/* animated: the six captions share one cell and fade; all stay in the document for screen readers */
+.s3-beats[data-mode="stack"] { display: grid; }
+.s3-beats[data-mode="stack"] li { grid-area: 1 / 1; opacity: 0; pointer-events: none; }
+.s3-beats[data-mode="stack"] li[data-active] { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .s3-beats[data-mode="stack"] li { transition: opacity 0.35s ease; }
+}
+/* static: the whole story, in order */
+.s3-beats[data-mode="list"] { list-style: decimal; padding-left: 1.4em; display: grid; gap: 0.7em; }
+.s3-beats[data-mode="list"] li::marker { font-weight: 700; }
+@container (min-width: 600px) {
+  .s3-beats[data-mode="list"] { grid-template-columns: 1fr 1fr; gap: 0.9em 1.6em; }
+}
+
+.s3-pips { display: flex; justify-content: center; gap: 2px; margin-top: 8px; }
+.s3-pips button {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.s3-pips button::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--white, #fff);
+  box-sizing: border-box;
+}
+.s3-pips button[data-on]::before { background: #f47b00; transform: scale(1.25); }
+.s3-pips button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .s3-pips button::before { transition: transform 0.2s ease, background-color 0.2s ease; }
+}

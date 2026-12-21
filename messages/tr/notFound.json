@@ -1,5 +1,6 @@
 {
-  "title": "Bu sayfa yörüngeden çıktı.",
-  "lead": "Aradığın sayfa burada değil. Aşağıdan ana sayfaya dönebilirsin.",
-  "home": "Ana sayfaya dön"
+  "title": "Böyle bir istasyon yok.",
+  "lead": "Aradığınız sayfa haritada yok. Aşağıdan bir istasyona geçebilir ya da merkeze dönebilirsiniz.",
+  "home": "Ana sayfaya dön",
+  "mapLabel": "Bütün hatların ve istasyonların haritası"
 }

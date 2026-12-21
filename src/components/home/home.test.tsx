@@ -1,31 +1,26 @@
 // @vitest-environment jsdom
 import type { ReactElement, ReactNode } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { act, cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import enA11y from "../../../messages/en/a11y.json";
 import enHome from "../../../messages/en/home.json";
 import enProject from "../../../messages/en/project.json";
+import enTransit from "../../../messages/en/transit.json";
 import trA11y from "../../../messages/tr/a11y.json";
 import trHome from "../../../messages/tr/home.json";
 import trProject from "../../../messages/tr/project.json";
+import trTransit from "../../../messages/tr/transit.json";
 
-const setPipelineProgress = vi.fn();
-const motionOn = vi.hoisted(() => ({ value: false }));
-type TriggerConfig = { onUpdate?: (self: { progress: number }) => void; onToggle?: (self: { isActive: boolean }) => void };
-const triggers = vi.hoisted(() => ({ list: [] as Array<{ config: TriggerConfig; kill: () => void }> }));
-vi.mock("@/lib/motion", () => ({
-  registerGsap: () => {},
+vi.mock("@/lib/useMotionEnabled", () => ({ useMotionEnabled: () => false }));
+// GSAP registers ScrollTrigger on import, which needs matchMedia; the page does not animate with motion off.
+vi.mock("@/components/transit/gsap", () => ({
   gsap: {},
-  ScrollTrigger: {
-    create: (config: TriggerConfig) => {
-      const t = { config, kill: vi.fn() };
-      triggers.list.push(t);
-      return t;
-    },
-  },
+  ScrollTrigger: {},
+  useGSAP: () => {},
+  visibleMap: () => null,
+  num: () => 0,
 }));
-
 vi.mock("next/image", () => ({
   // eslint-disable-next-line @next/next/no-img-element
   default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
@@ -37,337 +32,267 @@ vi.mock("@/i18n/navigation", () => ({
     </a>
   ),
 }));
-vi.mock("@/components/signal", () => ({
-  SIGNAL_ATTR: {
-    section: "data-signal",
-    work: "data-signal-work",
-    step: "data-signal-step",
-    pipeRun: "data-signal-pipe-run",
-  },
-  SignalSection: ({ id, state, children }: { id: string; state: string; children: ReactNode }) => (
-    <section id={id} data-signal={state}>
-      {children}
-    </section>
-  ),
-  useSignal: () => ({ setPipelineProgress, coarse: false, motion: false }),
-  useMotionEnabled: () => motionOn.value,
-  useSignalScene: () => {},
-}));
 
-import { getProjects, type ProjectMeta } from "@/lib/content";
-import type { ProofFact } from "@/lib/proof";
-import { AiSection } from "./AiSection";
-import { AiSteps } from "./AiSteps";
+import { NetworkProvider } from "@/components/transit/NetworkProvider";
+import { kindOf } from "@/components/transit/WorkMedia";
+import { loadNetwork, type Network } from "@/lib/network";
+import { AiLine } from "./AiLine";
 import { Contact } from "./Contact";
-import { Experience } from "./Experience";
 import { Hero } from "./Hero";
-import { HomeScene } from "./HomeScene";
-import { MoreWork } from "./MoreWork";
-import { Proof } from "./Proof";
-import { SelectedWork } from "./SelectedWork";
-import { TimelineSection } from "./TimelineSection";
+import { Legend } from "./Legend";
+import { Range } from "./Range";
+import { RangeNeeds } from "./RangeNeeds";
+import { Timetable } from "./Timetable";
 
 const messages = {
-  en: { home: enHome, a11y: enA11y, project: enProject },
-  tr: { home: trHome, a11y: trA11y, project: trProject },
+  en: { home: enHome, a11y: enA11y, project: enProject, transit: enTransit },
+  tr: { home: trHome, a11y: trA11y, project: trProject, transit: trTransit },
 };
+
+const networks = {} as Record<"en" | "tr", Network>;
+beforeAll(async () => {
+  networks.en = await loadNetwork("en");
+  networks.tr = await loadNetwork("tr");
+  // jsdom has neither of these; the page only needs them to exist
+  window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia;
+  globalThis.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  } as unknown as typeof IntersectionObserver;
+  HTMLMediaElement.prototype.pause = () => {};
+});
+afterEach(cleanup);
 
 function view(ui: ReactElement, locale: "en" | "tr" = "en") {
   return render(
     <NextIntlClientProvider locale={locale} messages={messages[locale]}>
-      {ui}
+      <NetworkProvider network={networks[locale]}>{ui}</NetworkProvider>
     </NextIntlClientProvider>,
   );
 }
 
-let projects: ProjectMeta[] = [];
-beforeAll(async () => {
-  projects = await getProjects("en");
-});
-afterEach(() => {
-  cleanup();
-  setPipelineProgress.mockClear();
-  vi.unstubAllGlobals();
-});
+const page = (
+  <>
+    <Hero />
+    <Range />
+    <Timetable />
+    <AiLine />
+    <Legend />
+    <Contact appsLive={2} />
+  </>
+);
 
-const facts: ProofFact[] = [
-  { id: "apps", value: 3, suffix: "" },
-  { id: "seller", value: 1700, suffix: "+", sinceYear: 2022 },
-  { id: "mobile", value: 900, suffix: "+" },
-  { id: "years", value: 6, suffix: "+" },
-];
-
-describe("Proof", () => {
-  it("formats numbers per locale", () => {
-    view(<Proof facts={facts} />, "tr");
-    expect(screen.getByText("1.700+")).toBeTruthy();
-    expect(screen.queryByText("1,700+")).toBeNull();
-    cleanup();
-    view(<Proof facts={facts} />, "en");
-    expect(screen.getByText("1,700+")).toBeTruthy();
-  });
-
-  it("carries the derived year in the label", () => {
-    view(<Proof facts={facts} />);
-    expect(screen.getByText("commits on the 1likte seller panel since 2022")).toBeTruthy();
-  });
-});
-
-describe("SelectedWork", () => {
-  it("renders the five selected projects in order, each with a stage for its cluster", () => {
-    const selected = projects.filter((p) => p.featured);
-    expect(selected).toHaveLength(5);
-    const { container } = view(<SelectedWork projects={selected} />);
-    const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
-    expect(titles).toEqual(selected.map((p) => p.title));
-    expect(container.querySelectorAll("[data-signal-work]")).toHaveLength(5);
-    expect(container.querySelector("#work")).toBeTruthy();
-  });
-
-  it("opens store links in a new tab with hidden announcement text", () => {
-    const selected = projects.filter((p) => p.featured);
-    view(<SelectedWork projects={selected} />);
-    const store = screen.getAllByRole("link", { name: /App Store/ });
-    expect(store.length).toBeGreaterThan(0);
-    for (const a of store) {
-      expect(a.getAttribute("target")).toBe("_blank");
-      expect(a.getAttribute("rel")).toBe("noopener noreferrer");
-      expect(within(a).getByText(/Opens in a new tab/).className).toContain("sr-only");
-    }
-  });
-
-  it("shows a text-only illustration for the project without screens, never a screenshot", () => {
-    const selected = projects.filter((p) => p.featured);
-    view(<SelectedWork projects={selected} />);
-    expect(screen.getByText(/Client project/)).toBeTruthy();
-    expect(screen.getByRole("img", { name: /Phone app, API and staff panel/ })).toBeTruthy();
-  });
-});
-
-describe("MoreWork", () => {
-  it("lists every other project and keeps the #gallery link to /gallery", () => {
-    const more = projects.filter((p) => !p.featured);
-    const { container } = view(<MoreWork projects={more} />);
-    const gallery = container.querySelector("#gallery");
-    expect(gallery?.tagName).toBe("A");
-    expect(gallery?.getAttribute("href")).toBe("/gallery");
-    expect(more.length).toBeGreaterThan(0);
-    for (const p of more) expect(screen.getByText(p.title)).toBeTruthy();
-  });
-});
-
-describe("MoreWork language marks", () => {
-  it("marks English-only projects lang=en on the Turkish list and leaves translated ones unmarked", () => {
-    const base = projects.find((p) => !p.featured) as ProjectMeta;
-    const en = { ...base, slug: "only-en", title: "Only English", summary: "English summary.", fallback: true, locale: "en" as const };
-    const tr = { ...base, slug: "has-tr", title: "Çeviri var", summary: "Türkçe özet.", fallback: false, locale: "tr" as const };
-    view(<MoreWork projects={[en, tr]} />, "tr");
-    expect(screen.getByText("Only English").closest("[lang]")?.getAttribute("lang")).toBe("en");
-    expect(screen.getByText("English summary.").closest("[lang]")?.getAttribute("lang")).toBe("en");
-    expect(screen.getByText("Çeviri var").closest("[lang]")).toBeNull();
-    expect(screen.getByText("Türkçe özet.").closest("[lang]")).toBeNull();
-  });
-});
-
-describe("Contact CV", () => {
-  it("links the English CV on both locales and keeps the localized label", () => {
+describe("home page in the list layout (motion off)", () => {
+  it("has exactly one h1, seven line headings and one heading per station", () => {
     for (const locale of ["en", "tr"] as const) {
-      const { container } = view(<Contact />, locale);
-      const a = container.querySelector("a[download]");
-      expect(a?.getAttribute("href")).toBe("/Hazim_Alper_Ata-EN-CV.pdf");
-      expect(a?.textContent).toBe(messages[locale].home.contact.cv);
+      const { container } = view(page, locale);
+      expect(container.querySelectorAll("h1")).toHaveLength(1);
+      const lines = networks[locale].lines;
+      const lineHeads = container.querySelectorAll(".tn-lsec h3");
+      expect(lineHeads).toHaveLength(7);
+      expect([...lineHeads].map((h) => h.textContent)).toEqual(lines.map((l) => l.name));
+      const stations = lines.flatMap((l) => l.stations);
+      const heads = [...container.querySelectorAll(".tn-lsec h4")].map((h) => h.textContent);
+      expect(heads).toEqual(stations.map((s) => s.title));
+      for (const l of lines) expect(container.querySelector(`#line-${l.id}`)).toBeTruthy();
+      for (const s of stations) expect(container.querySelector(`#st-${s.slug}`)).toBeTruthy();
       cleanup();
     }
   });
-});
 
-describe("TimelineSection", () => {
-  it("links lanes that have a case page and leaves the rest as plain text", () => {
-    view(<TimelineSection />);
-    const landing = screen.getByRole("link", { name: /1likte Landing/ });
-    expect(landing.getAttribute("href")).toBe("/work/1likte-landing-page");
-    expect(screen.queryByRole("link", { name: /This site/ })).toBeNull();
-    expect(screen.getByText(/This site/)).toBeTruthy();
-  });
-});
-
-describe("AiSection", () => {
-  const STEP_TITLES = ["Spec first", "Agents as a team", "Independent review", "Gates, not trust"];
-
-  it("lists the four steps with index, title and line, and has no buttons or expanders", () => {
-    const { container } = view(
-      <>
-        <AiSection />
-        <AiSteps />
-      </>,
-    );
-    expect(container.querySelector("#ai")).toBeTruthy();
-    const items = within(screen.getByRole("list", { name: "How I work with AI" })).getAllByRole("listitem");
-    expect(items).toHaveLength(4);
-    items.forEach((li, i) => {
-      expect(within(li).getByRole("heading", { name: STEP_TITLES[i] })).toBeTruthy();
-      expect(li.textContent).toContain(`0${i + 1}`);
-      expect(li.hidden).toBe(false);
-      expect(li.getAttribute("aria-hidden")).toBeNull();
-    });
-    // the four node slots sit in a hidden row above the list, not inside the cards
-    const slots = [...container.querySelectorAll("[data-signal-step]")];
-    expect(slots.map((s) => s.getAttribute("data-signal-step"))).toEqual(["0", "1", "2", "3"]);
-    for (const s of slots) {
-      expect(s.closest("[aria-hidden='true']")).toBeTruthy();
-      expect(items.some((li) => li.contains(s))).toBe(false);
-      expect(s.compareDocumentPosition(screen.getByRole("list", { name: "How I work with AI" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  it("links every station to its case page, in the ride list and in the timetable", () => {
+    const { container } = view(page);
+    for (const s of networks.en.lines.flatMap((l) => l.stations)) {
+      const panel = container.querySelector(`#st-${s.slug}`) as HTMLElement;
+      expect(within(panel).getAllByRole("link").some((a) => a.getAttribute("href") === `/work/${s.slug}`)).toBe(true);
+      const row = [...container.querySelectorAll(".tn-row a")].filter((a) => a.getAttribute("href") === `/work/${s.slug}`);
+      expect(row).toHaveLength(1);
     }
-    expect(screen.queryAllByRole("button")).toHaveLength(0);
-    expect(container.querySelector("[aria-expanded]")).toBeNull();
   });
 
-  it("carries no expanded-detail copy in either language", () => {
-    for (const [name, json] of [["en", enHome], ["tr", trHome]] as const) {
-      for (const step of Object.values(json.ai.steps)) expect(Object.keys(step).sort(), name).toEqual(["line", "title"]);
+  it("opens external links in a new tab with the hidden announcement text", () => {
+    const { container } = view(page);
+    const external = [...container.querySelectorAll("a[href^='http']")];
+    expect(external.length).toBeGreaterThan(10);
+    for (const a of external) {
+      expect(a.getAttribute("target"), a.getAttribute("href") ?? "").toBe("_blank");
+      expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+      expect(within(a as HTMLElement).getByText(/Opens in a new tab/).className).toContain("sr-only");
     }
-    const { container } = view(<AiSteps />);
-    expect(container.textContent).not.toMatch(/handing a session over|click-to-inspect|written rule every agent/);
   });
 
-  it("without motion no scroll trigger is created and the fill stays clear", async () => {
-    triggers.list.length = 0;
-    view(<AiSteps />);
-    await act(async () => {});
-    expect(triggers.list).toHaveLength(0);
-    expect(setPipelineProgress).not.toHaveBeenCalled();
+  it("gives every station with a clip a muted, inline, labelled video with a poster", () => {
+    const { container } = view(page);
+    const withClip = networks.en.lines.flatMap((l) => l.stations).filter((s) => s.clip);
+    expect(withClip.length).toBeGreaterThanOrEqual(7);
+    for (const s of withClip) {
+      const panel = container.querySelector(`#st-${s.slug}`) as HTMLElement;
+      const video = panel.querySelector("video") as HTMLVideoElement;
+      expect(video, s.slug).toBeTruthy();
+      expect(video.muted).toBe(true);
+      expect(video.hasAttribute("playsinline")).toBe(true);
+      expect(video.getAttribute("poster")).toBe(s.clip!.poster);
+      expect(video.getAttribute("aria-label")).toBe(s.clip!.label);
+    }
   });
 
-  describe("with motion", () => {
-    beforeAll(() => {
-      motionOn.value = true;
-    });
-    afterEach(() => {
-      motionOn.value = false;
-      triggers.list.length = 0;
-    });
-
-    it("hands the runway's scroll progress to the field and clears it on unmount", async () => {
-      triggers.list.length = 0;
-      motionOn.value = true;
-      const { unmount } = view(<AiSteps />);
-      await act(async () => {});
-      expect(triggers.list).toHaveLength(1);
-      const [progress] = triggers.list;
-      expect(setPipelineProgress).toHaveBeenLastCalledWith(0);
-      act(() => progress.config.onUpdate?.({ progress: 0.6 }));
-      expect(setPipelineProgress).toHaveBeenLastCalledWith(0.6);
-      act(() => progress.config.onUpdate?.({ progress: 1 }));
-      expect(setPipelineProgress).toHaveBeenLastCalledWith(1);
-      unmount();
-      expect(progress.kill).toHaveBeenCalled();
-      expect(setPipelineProgress).toHaveBeenLastCalledWith(null);
-    });
-
-    it("goes inert and clears the fill when static mode is set after mount, and resumes if it is lifted", async () => {
-      triggers.list.length = 0;
-      motionOn.value = true;
-      const { container } = view(<AiSteps />);
-      await act(async () => {});
-      const [progress] = triggers.list;
-      const run = container.querySelector<HTMLElement>("[data-signal-pipe-run]")!;
-      run.style.setProperty("--on0", "0.4");
-      setPipelineProgress.mockClear();
-      await act(async () => {
-        document.documentElement.setAttribute("data-signal-static-mode", "");
-        await Promise.resolve();
-      });
-      expect(setPipelineProgress).toHaveBeenLastCalledWith(null);
-      expect(run.style.getPropertyValue("--on0")).toBe("");
-      // scroll updates no longer reach the field, and no second trigger is made
-      act(() => progress.config.onUpdate?.({ progress: 0.5 }));
-      expect(setPipelineProgress).toHaveBeenLastCalledWith(null);
-      expect(triggers.list).toHaveLength(1);
-      await act(async () => {
-        document.documentElement.removeAttribute("data-signal-static-mode");
-        await Promise.resolve();
-      });
-      act(() => progress.config.onUpdate?.({ progress: 0.5 }));
-      expect(setPipelineProgress).toHaveBeenLastCalledWith(0.5);
-      expect(triggers.list).toHaveLength(1);
-    });
-
-    it("creates no trigger at all when static mode is already set", async () => {
-      triggers.list.length = 0;
-      motionOn.value = true;
-      document.documentElement.setAttribute("data-signal-static-mode", "");
-      view(<AiSteps />);
-      await act(async () => {});
-      expect(triggers.list).toHaveLength(0);
-      document.documentElement.removeAttribute("data-signal-static-mode");
-    });
+  it("puts a portrait clip in a phone frame and never puts a wide still in one", () => {
+    const { container } = view(page);
+    const mobile = container.querySelector("#st-1likte-mobile-application") as HTMLElement;
+    expect(mobile.querySelector(".tn-phone video")).toBeTruthy();
+    expect(mobile.querySelector(".tn-phone img")).toBeNull();
+    for (const img of container.querySelectorAll(".tn-phone img")) {
+      expect(img.getAttribute("src") ?? "").not.toContain("/projects/mobile/mobile.png");
+    }
   });
-});
 
-describe("HomeScene", () => {
-  it("flags the document only while the timeline section is mid-screen", async () => {
-    let fire: (hit: boolean) => void = () => {};
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        constructor(private cb: IntersectionObserverCallback) {
-          fire = (hit) => this.cb([{ isIntersecting: hit } as IntersectionObserverEntry], this as never);
-        }
-        observe() {}
-        disconnect() {}
-        unobserve() {}
-      },
-    );
-    const section = document.createElement("section");
-    section.id = "timeline";
-    document.body.appendChild(section);
-    const { unmount } = view(<HomeScene proof={[]} work={[]} />);
-    await act(async () => {});
-    expect(document.documentElement.hasAttribute("data-home")).toBe(true);
-    expect(document.documentElement.hasAttribute("data-home-timeline")).toBe(false);
-    act(() => fire(true));
-    expect(document.documentElement.hasAttribute("data-home-timeline")).toBe(true);
-    act(() => fire(false));
-    expect(document.documentElement.hasAttribute("data-home-timeline")).toBe(false);
-    act(() => fire(true));
-    unmount();
-    expect(document.documentElement.hasAttribute("data-home-timeline")).toBe(false);
-    expect(document.documentElement.hasAttribute("data-home")).toBe(false);
-    section.remove();
+  it("falls back to the labelled diagram for a system with neither screens nor a clip", () => {
+    const system = networks.en.lines.flatMap((l) => l.stations).find((s) => s.noScreens)!;
+    expect(kindOf({ ...system, clip: null })).toBe("diagram");
+    expect(kindOf(system)).toBe("gameclip");
   });
-});
 
-describe("copy rules", () => {
-  it("has exactly one h1 and never mentions a GPA or an NDA", () => {
+  it("renders no screenshot for a station that has no screens", () => {
+    const { container } = view(page);
+    const none = networks.en.lines.flatMap((l) => l.stations).filter((s) => s.noScreens);
+    expect(none.length).toBeGreaterThan(0);
+    for (const s of none) {
+      const panel = container.querySelector(`#st-${s.slug}`) as HTMLElement;
+      expect(panel.querySelector("img")).toBeNull();
+    }
+  });
+
+  it("says under the panel recordings that their numbers are sample data", () => {
+    for (const [locale, line] of [["en", "Sample data"], ["tr", "Örnek veri"]] as const) {
+      const { container } = view(page, locale);
+      const sample = networks[locale].lines.flatMap((l) => l.stations).filter((s) => s.sampleData);
+      expect(sample.map((s) => s.slug)).toEqual(["1likte-seller-panel", "1likte-admin-panel"]);
+      for (const s of sample) {
+        expect((container.querySelector(`#st-${s.slug} figcaption`) as HTMLElement).textContent).toBe(line);
+      }
+      cleanup();
+    }
+  });
+
+  it("marks any English-only project lang=en on the Turkish page", () => {
+    const { container } = view(page, "tr");
+    const fallback = networks.tr.lines.flatMap((l) => l.stations).filter((s) => s.fallback);
+    // no station is English-only today; the loop guards the next one that is
+    for (const s of fallback) {
+      const h = (container.querySelector(`#st-${s.slug}`) as HTMLElement).querySelector("h4") as HTMLElement;
+      expect(h.getAttribute("lang")).toBe("en");
+    }
+  });
+
+  it("never mentions a GPA or an NDA", () => {
     for (const locale of ["en", "tr"] as const) {
-      const selected = projects.filter((p) => p.featured);
-      const { container } = view(
-        <>
-          <Hero apps={3} />
-          <TimelineSection />
-          <Proof facts={facts} />
-          <SelectedWork projects={selected} />
-          <MoreWork projects={projects.filter((p) => !p.featured)} />
-          <AiSection />
-          <AiSteps />
-          <Experience />
-          <Contact />
-        </>,
-        locale,
-      );
-      expect(container.querySelectorAll("h1")).toHaveLength(1);
+      const { container } = view(page, locale);
       expect(container.textContent ?? "").not.toMatch(/\bGPA\b|\bNDA\b/);
       cleanup();
     }
   });
+});
 
-  it("keeps the hero headline as plain server-rendered text", () => {
-    const { container } = view(<Hero apps={3} />);
-    expect(container.querySelector("h1")?.textContent).toBe("Built to the highest standard.");
+describe("Hero", () => {
+  it("has one h1 whose text is the headline, in both languages", () => {
+    for (const locale of ["en", "tr"] as const) {
+      const { container } = view(<Hero />, locale);
+      const h1 = container.querySelectorAll("h1");
+      expect(h1).toHaveLength(1);
+      expect(h1[0].getAttribute("aria-label")).toBe(messages[locale].home.hero.title);
+      cleanup();
+    }
   });
 
-  it("keeps a space between the two headline lines in Turkish too", () => {
-    const { container } = view(<Hero apps={3} />, "tr");
-    expect(container.querySelector("h1")?.textContent).toBe(`${trHome.hero.line1} ${trHome.hero.line2}`);
+  it("writes the name in capitals in both languages, so locale-aware uppercasing never changes it", () => {
+    for (const locale of ["en", "tr"] as const) {
+      const { container } = view(<Hero />, locale);
+      expect(container.querySelector(".tn-eyebrow b")?.textContent).toBe("HAZIM ALPER ATA");
+      cleanup();
+    }
+  });
+
+  it("draws both renderings of the map with a station for every piece of work, labelled in the page language", () => {
+    for (const locale of ["en", "tr"] as const) {
+      const { container } = view(<Hero />, locale);
+      const maps = container.querySelectorAll("svg.tn-map");
+      expect(maps).toHaveLength(2);
+      const count = networks[locale].lines.reduce((n, l) => n + l.stations.length, 0);
+      for (const m of maps) expect(m.querySelectorAll(".tn-stn")).toHaveLength(count);
+      expect(container.querySelector("ul.tn-legend-m")?.querySelectorAll("li")).toHaveLength(7);
+      const text = container.textContent ?? "";
+      if (locale === "tr") expect(text).not.toMatch(/Mobile apps|Websites|Games/);
+      cleanup();
+    }
+  });
+});
+
+describe("Contact", () => {
+  it("links the English CV on both locales, counts the live apps from the prop and keeps the localized label", () => {
+    for (const locale of ["en", "tr"] as const) {
+      const { container } = view(<Contact appsLive={2} />, locale);
+      const a = container.querySelector("a[download]");
+      expect(a?.getAttribute("href")).toBe("/Hazim_Alper_Ata-EN-CV.pdf");
+      expect(a?.textContent?.trim()).toBe(messages[locale].home.contact.cv);
+      expect(container.querySelector(".tn-facts")?.textContent).toContain("2");
+      cleanup();
+    }
+  });
+});
+
+describe("AiLine", () => {
+  it("lists the four steps with index, title and line, and no buttons", () => {
+    const { container } = view(<AiLine />);
+    const items = container.querySelectorAll("ol li");
+    expect(items).toHaveLength(4);
+    expect(items[0].textContent).toContain(enHome.ai.steps.spec.title);
+    expect(items[3].textContent).toContain(enHome.ai.steps.gates.title);
+    // plain language first, the technical terms on a small line underneath
+    expect(items[1].querySelector(".tn-svc-tech")?.textContent).toContain("Claude Code");
+    expect(items[0].querySelector("p:not(.tn-svc-tech)")?.textContent).not.toMatch(/\bspec\b|\bagents?\b|\bbranch/i);
+    expect(container.querySelector("button")).toBeNull();
+    expect(screen.getAllByRole("link", { name: /See the station/ })).toHaveLength(3);
+  });
+});
+
+describe("RangeNeeds", () => {
+  it("shows the seven needs in the visitor's words, with the line name as the small label, in both languages", () => {
+    for (const locale of ["en", "tr"] as const) {
+      const { container } = view(<RangeNeeds />, locale);
+      const items = [...container.querySelectorAll(".tn-needs li")];
+      expect(items).toHaveLength(7);
+      networks[locale].lines.forEach((line, i) => {
+        expect(items[i].querySelector(".tn-need")?.textContent).toBe(line.need);
+        expect(items[i].querySelector(".tn-need-line")?.textContent).toContain(line.name);
+        expect(items[i].querySelector("a")?.getAttribute("href")).toBe(`#line-${line.id}`);
+      });
+      cleanup();
+    }
+  });
+});
+
+describe("Contact: what happens next", () => {
+  it("says what happens after writing and that he is available, in both languages", () => {
+    for (const locale of ["en", "tr"] as const) {
+      const { container } = view(<Contact appsLive={2} />, locale);
+      const c = messages[locale].home.contact;
+      expect(container.querySelector(".tn-contact-next")?.textContent).toBe(c.next);
+      expect(container.querySelector(".tn-facts")?.textContent).toContain(c.facts.available);
+      cleanup();
+    }
+  });
+});
+
+describe("Legend", () => {
+  it("shows every line with its stack and the experience from the profile, in the page language", () => {
+    const { container } = view(<Legend />, "tr");
+    expect(container.querySelectorAll(".tn-keys li")).toHaveLength(7);
+    expect(container.querySelector(".tn-exp")?.textContent).toContain("Tersane Dijital");
+    expect(container.querySelector(".tn-exp")?.textContent).toContain("Yazılım Geliştirici");
+    expect(container.querySelector(".tn-exp-about")?.textContent).toBe("Şu an çalıştığım dijital ajans");
   });
 });

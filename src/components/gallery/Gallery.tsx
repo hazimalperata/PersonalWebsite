@@ -4,11 +4,12 @@ import { AnimatePresence } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { useCallback, useMemo, useRef, useState } from "react";
-import { useMotionEnabled } from "@/components/signal";
+import { useMotionEnabled } from "@/lib/useMotionEnabled";
 import { gallery } from "@/data/gallery";
 import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { Lightbox } from "./Lightbox";
+import "./gallery.css";
 
 /** Thumbnails in the first row load eagerly: one of them is the largest paint. */
 const FIRST_ROW = 4;
@@ -38,9 +39,9 @@ export function Gallery() {
 
   return (
     <>
-      <ul className="columns-2 gap-4 md:columns-3 xl:columns-4">
+      <ul className="gl-grid columns-2 gap-4 md:columns-3 xl:columns-4">
         {items.map((item, i) => (
-          <li key={item.src} className="mb-4 break-inside-avoid">
+          <li key={item.src} className="gl-item mb-4 break-inside-avoid">
             <button
               type="button"
               ref={(el) => {
@@ -48,7 +49,7 @@ export function Gallery() {
               }}
               aria-label={`${t("open")}: ${item.alt}`}
               onClick={() => show(i)}
-              className="group block w-full overflow-hidden rounded-lg bg-bg-2 ring-1 ring-white/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+              className="gl-thumb group block w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
             >
               <Image
                 src={item.src}
