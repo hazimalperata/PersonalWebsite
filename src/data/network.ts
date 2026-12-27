@@ -129,6 +129,12 @@ export const networkDef: Array<{ line: LineId; stations: StationDef[] }> = [
         slug: "duha-architects-website",
         surface: "browser",
         images: [{ src: "/images/projects/duha/duha.png", width: 2495, height: 1217 }],
+        clip: {
+          src: "/images/projects/duha/duha-demo.mp4",
+          poster: "/images/projects/duha/duha-demo-poster.webp",
+          width: 1440,
+          height: 900,
+        },
       },
     ],
   },
