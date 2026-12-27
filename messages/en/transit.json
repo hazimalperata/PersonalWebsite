@@ -109,6 +109,7 @@
     "engelsiz-rota": "A map of Bursa with markers for accessible places; the list of nearby places is pulled up and scrolled, Botanik Park is chosen, and its accessibility notes and travel options are read",
     "1likte-seller-panel": "A seller dashboard with product, order and finance summaries, followed by a product table that is hovered, scrolled and filtered",
     "1likte-admin-panel": "An admin home page with counters for sellers, refunds, payments, orders and members is scrolled and hovered, and a sidebar menu expands",
+    "tersane-rota": "On a team board with a column for each state, a card is dragged from New to In progress and a note confirms the job has started; the board then opens next to a month calendar where hovering a card marks its days, and the card is opened to show its parts and the client's answers",
     "adventures-of-the-knight": "A pixel-art knight in a red-plumed helmet runs and jumps through two colourful platform levels, collecting coins, riding a moving platform and stomping two green slimes",
     "react-floating-windows": "Two colourful floating windows on a yellow stage are dragged, resized, snapped into a corner with a dashed preview, brought to the front, then maximised and restored",
     "rommer-movement-analysis": "A recording of an illustrated scene: a patient exercises in front of a phone at home while the phone counts the repetitions, then a small train carries the result to the hospital's system and on to the physiotherapist's panel, and the updated programme comes back to the phone",

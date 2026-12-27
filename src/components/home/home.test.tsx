@@ -170,7 +170,7 @@ describe("home page in the list layout (motion off)", () => {
     for (const [locale, line] of [["en", "Sample data"], ["tr", "Örnek veri"]] as const) {
       const { container } = view(page, locale);
       const sample = networks[locale].lines.flatMap((l) => l.stations).filter((s) => s.sampleData);
-      expect(sample.map((s) => s.slug)).toEqual(["1likte-seller-panel", "1likte-admin-panel"]);
+      expect(sample.map((s) => s.slug)).toEqual(["1likte-seller-panel", "1likte-admin-panel", "tersane-rota"]);
       for (const s of sample) {
         expect((container.querySelector(`#st-${s.slug} figcaption`) as HTMLElement).textContent).toBe(line);
       }
