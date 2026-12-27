@@ -85,9 +85,11 @@ const wide: LayoutSpec = {
     },
     panels: {
       pts: [[570, 359], [570, 320], [680, 210], [900, 210]],
+      // Three stations on a short run: the labels wrap to two lines and alternate below and above the line.
       stations: [
-        { x: 765, y: 210, side: "a" },
-        { x: 850, y: 210, side: "b" },
+        { x: 720, y: 210, side: "b", wrap: 8 },
+        { x: 790, y: 210, side: "a", wrap: 8 },
+        { x: 860, y: 210, side: "b", wrap: 8 },
       ],
       tag: { x: 900, y: 210, side: "r" },
     },
@@ -153,12 +155,13 @@ const tall: LayoutSpec = {
       tag: { x: 170, y: 160, side: "r" },
     },
     panels: {
-      pts: [[335, 300], [335, 160]],
+      pts: [[335, 300], [335, 126]],
       stations: [
-        { x: 335, y: 240, side: "l" },
-        { x: 335, y: 190, side: "l" },
+        { x: 335, y: 258, side: "l" },
+        { x: 335, y: 214, side: "l" },
+        { x: 335, y: 170, side: "l" },
       ],
-      tag: { x: 335, y: 160, side: "l" },
+      tag: { x: 335, y: 126, side: "l" },
     },
     systems: {
       pts: [[55, 336], [55, 490]],

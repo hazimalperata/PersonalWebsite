@@ -1,0 +1,81 @@
+---
+title: "Tersane Rota"
+publishedAt: "2026-12-24"
+year: "2026"
+summary: "A work-tracking panel for an agency and its clients: the client opens a request, the team does the work and sends it, and the client approves or asks for a revision. In development."
+images:
+  - "/images/projects/tersane-rota/team-board.webp"
+status: "inProgress"
+role: "Sole engineer: web panel and backend"
+stack:
+  - "Next.js"
+  - "React"
+  - "TypeScript"
+  - "Tailwind CSS"
+  - "NestJS"
+  - "Prisma"
+  - "PostgreSQL"
+featured: false
+order: 99
+kind: "product"
+platforms: ["Web"]
+---
+
+## Overview
+
+Tersane Rota is a work-tracking system I am building at Tersane Dijital, the agency where I work. I am the only engineer on it. An agency and its clients usually run their work in message groups, where a request is easy to lose and nobody knows where a job stands without asking. Here every request is a card, and both sides see its state at a glance.
+
+It is in development and not in use yet. The screens on this page run on invented demo data.
+
+## How a job moves
+
+- **Request**: A client opens a request, says what they need and by when.
+- **Work**: Someone on the team takes the card. A job can have several parts, each with its own state and publishing day.
+- **Internal check**: Before anything goes to the client, a teammate looks at it.
+- **Delivery**: The client sees what was sent. When there are several directions, they arrive as options to pick from.
+- **Approve or revise**: The client approves, or asks for a revision and says what to change.
+
+## What is there today
+
+- **Team board**: All open work in columns by state, moved by drag and drop. A row at the top counts what is late, in revision or waiting on a client.
+- **Calendar**: Delivery days and publishing days on a month view, on its own or next to the board.
+- **Client side**: A home screen that puts what is waiting for the client's answer first, then what is in progress.
+- **Conversation and notes**: Each card has a thread with the client, and team notes the client never sees.
+- **Sign-in without a password**: A link sent by email. The team invites the client's people.
+- **Light and dark themes**, and a layout that also fits a phone.
+
+<Figure
+  src="/images/projects/tersane-rota/team-board-calendar.webp"
+  width="1440"
+  height="836"
+  alt="The team board next to a month calendar: columns of cards by state on the left, delivery and publishing days on the right"
+  title="The team's board and the calendar, side by side."
+/>
+
+<Figure
+  src="/images/projects/tersane-rota/client-home.webp"
+  width="1440"
+  height="1019"
+  alt="The client's home screen: two jobs waiting for approval at the top, one job in progress below, and a month calendar with delivery and publishing days"
+  title="What a client sees first: the jobs that are waiting for their answer."
+/>
+
+<Figure
+  src="/images/projects/tersane-rota/client-approval.webp"
+  width="1440"
+  height="1178"
+  alt="A logo design job on the client's side: the delivery with three options to choose from, buttons to approve or ask for a revision, the history of the job and the conversation with the team"
+  title="A delivery with three options. The client picks one to approve, or asks for a revision."
+/>
+
+## What comes next
+
+A mobile app, file uploads and notifications are planned.
+
+## Technologies
+
+Next.js with React, TypeScript and Tailwind CSS for the panel, and NestJS with Prisma and PostgreSQL for the backend.
+
+## Status
+
+In development.

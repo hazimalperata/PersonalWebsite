@@ -154,7 +154,7 @@ test.describe("reduced motion", () => {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("/work/1likte-seller-panel");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator(".st-strip .st-dot")).toHaveCount(2);
+    await expect(page.locator(".st-strip .st-dot")).toHaveCount(3);
     for (const dot of await page.locator(".st-strip .st-dot").all()) {
       expect(await dot.evaluate((e) => getComputedStyle(e).opacity)).toBe("1");
     }

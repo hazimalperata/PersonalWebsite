@@ -14,8 +14,8 @@ const LOCALES = [
 // One test per station and locale: this used to be a single test that loaded 30 pages one after the other inside one
 // 60 s budget. Alone that takes about 8 s; in the full suite, next to workers that render WebGL in software, the same
 // loop ran past the limit. Now each page has its own budget, and a failure names the page.
-test("the network has the fifteen stations this test was written for", () => {
-  expect(SLUGS.length, "the network changed: update this test with it").toBe(15);
+test("the network has the sixteen stations this test was written for", () => {
+  expect(SLUGS.length, "the network changed: update this test with it").toBe(16);
 });
 
 for (const [prefix] of LOCALES) {

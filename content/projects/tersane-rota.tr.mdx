@@ -1,0 +1,81 @@
+---
+title: "Tersane Rota"
+publishedAt: "2026-12-24"
+year: "2026"
+summary: "Bir ajansla müşterilerinin işi tek yerden yürüttüğü iş takip paneli: müşteri istek açar, ekip işi yapıp gönderir, müşteri onaylar ya da revize ister. Geliştiriliyor."
+images:
+  - "/images/projects/tersane-rota/team-board.webp"
+status: "inProgress"
+role: "Tek mühendis: web paneli ve backend"
+stack:
+  - "Next.js"
+  - "React"
+  - "TypeScript"
+  - "Tailwind CSS"
+  - "NestJS"
+  - "Prisma"
+  - "PostgreSQL"
+featured: false
+order: 99
+kind: "product"
+platforms: ["Web"]
+---
+
+## Genel bakış
+
+Tersane Rota, çalıştığım ajans Tersane Dijital'de geliştirdiğim bir iş takip sistemi. Projedeki tek mühendisim. Ajansla müşteri işi çoğu zaman mesaj gruplarında yürütür; istek araya karışır, işin nerede olduğunu sormadan bilen olmaz. Burada her istek bir karttır ve iki taraf da durumunu bir bakışta görür.
+
+Geliştirme aşamasında, henüz kullanılmıyor. Bu sayfadaki ekranlar uydurma gösterim verisiyle çalışıyor.
+
+## Bir iş nasıl ilerliyor
+
+- **İstek**: Müşteri isteğini açar; ne istediğini ve ne zamana istediğini yazar.
+- **İş**: Ekipten biri kartı üstlenir. Bir işin birden çok parçası olabilir; her parçanın kendi durumu ve yayın günü vardır.
+- **İç denetim**: Müşteriye gitmeden önce ekipten biri işe bakar.
+- **Gönderim**: Müşteri gönderileni görür. Birden çok yön varsa seçenek olarak gelir.
+- **Onay ya da revize**: Müşteri onaylar ya da revize ister ve neyin değişmesini istediğini yazar.
+
+## Bugün neler var
+
+- **Ekip panosu**: Açık işlerin hepsi duruma göre sütunlarda; kartlar sürükleyip bırakarak taşınır. Üstteki satır geciken, revizede olan ve müşteride bekleyen işleri sayar.
+- **Takvim**: Teslim ve yayın günleri ay görünümünde, tek başına ya da panonun yanında.
+- **Müşteri yüzü**: Önce müşterinin yanıtını bekleyen işleri, sonra devam edenleri gösteren bir ana ekran.
+- **Yazışma ve notlar**: Her kartta müşteriyle yazışma ve müşterinin görmediği ekip notları var.
+- **Şifresiz giriş**: E-postayla gelen bağlantıyla girilir. Müşterinin kullanıcılarını ekip davet eder.
+- **Açık ve koyu tema**, telefona da uyan düzen.
+
+<Figure
+  src="/images/projects/tersane-rota/team-board-calendar.webp"
+  width="1440"
+  height="836"
+  alt="Ekip panosu ve yanında ay takvimi: solda duruma göre sütunlara dizilmiş kartlar, sağda teslim ve yayın günleri"
+  title="Ekibin panosu ve takvim yan yana."
+/>
+
+<Figure
+  src="/images/projects/tersane-rota/client-home.webp"
+  width="1440"
+  height="1019"
+  alt="Müşterinin ana ekranı: üstte onay bekleyen iki iş, altında devam eden bir iş ve teslim ile yayın günlerini gösteren ay takvimi"
+  title="Müşterinin ilk gördüğü: yanıtını bekleyen işler."
+/>
+
+<Figure
+  src="/images/projects/tersane-rota/client-approval.webp"
+  width="1440"
+  height="1178"
+  alt="Müşteri tarafında bir logo tasarımı işi: üç seçenekli gönderim, onaylama ve revize isteme düğmeleri, işin geçmişi ve ekiple yazışma"
+  title="Üç seçenekli bir gönderim. Müşteri birini seçip onaylar ya da revize ister."
+/>
+
+## Sırada ne var
+
+Mobil uygulama, dosya yükleme ve bildirimler planlanıyor.
+
+## Kullanılan teknolojiler
+
+Panel için Next.js, React, TypeScript ve Tailwind CSS; backend için NestJS, Prisma ve PostgreSQL.
+
+## Durum
+
+Geliştiriliyor.

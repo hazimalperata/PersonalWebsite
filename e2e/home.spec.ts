@@ -221,13 +221,13 @@ test.describe("home ride", () => {
   test.describe("reduced motion", () => {
     test.use({ reducedMotion: "reduce" });
     for (const [path] of LOCALES) {
-      test(`${path}: all 15 stations are in the page, nothing is pinned, no train`, async ({ page }) => {
+      test(`${path}: all 16 stations are in the page, nothing is pinned, no train`, async ({ page }) => {
         const errors = watchErrors(page);
         await page.goto(path);
         await page.waitForTimeout(800);
         const heads = page.locator(".tn-lsec h4");
-        await expect(heads).toHaveCount(15);
-        for (let i = 0; i < 15; i++) await expect(heads.nth(i)).toBeVisible();
+        await expect(heads).toHaveCount(16);
+        for (let i = 0; i < 16; i++) await expect(heads.nth(i)).toBeVisible();
         await expect(page.locator(".tn-lsec h3")).toHaveCount(7);
         await expect(page.locator(".tn-ride, .pin-spacer, .tn-train")).toHaveCount(0);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

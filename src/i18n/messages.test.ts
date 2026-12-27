@@ -32,6 +32,7 @@ const SAME_IN_BOTH = new Set([
   "transit.stations.dremly.short",
   "transit.stations.posme.short",
   "transit.stations.engelsiz-rota.short",
+  "transit.stations.tersane-rota.short",
   "transit.stations.1likte-landing-page.short",
   "transit.stations.duha-architects-website.short",
   "transit.stations.the-pale-blue-dot.short",

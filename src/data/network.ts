@@ -159,6 +159,14 @@ export const networkDef: Array<{ line: LineId; stations: StationDef[] }> = [
         },
         sampleData: true,
       },
+      {
+        slug: "tersane-rota",
+        surface: "dashboard",
+        images: [
+          { src: "/images/projects/tersane-rota/team-board.webp", width: 1440, height: 640 },
+          { src: "/images/projects/tersane-rota/team-board-calendar.webp", width: 1440, height: 836 },
+        ],
+      },
     ],
   },
   {
