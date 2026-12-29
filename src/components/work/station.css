@@ -228,11 +228,20 @@ a.st-lbl:hover ~ .st-dot,
 .st-lead {
   padding: clamp(28px, 3.4vw, 48px) 0 0;
 }
+/* the lead media with the text under it on the left; the facts on the right, beside both */
 .st-lead-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr);
-  gap: clamp(24px, 3.4vw, 56px);
+  column-gap: clamp(24px, 3.4vw, 56px);
   align-items: start;
+}
+.st-stage,
+.st-lead-grid > .st-body {
+  grid-column: 1;
+}
+.st-facts {
+  grid-column: 2;
+  grid-row: 1 / span 2;
 }
 .st-stage {
   position: relative;
@@ -397,6 +406,11 @@ a.st-lbl:hover ~ .st-dot,
 @media (max-width: 999px) {
   .st-lead-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .st-facts {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: clamp(24px, 3.4vw, 56px);
   }
   .st-stage {
     padding: 14px;

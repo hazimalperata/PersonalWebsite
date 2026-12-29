@@ -76,13 +76,12 @@ export default async function ProjectPage({ params }: PageProps<"/[locale]/work/
         <Container className="st-lead-grid">
           {where ? <StationStage station={where.station} line={where.line} body={p.content} /> : <CoverStage meta={p.meta} />}
           <StationFacts meta={p.meta} />
+          {/* in the same grid as the facts, so they stay beside the text down to its end */}
+          <div className="st-body prose prose-lg" lang={p.meta.fallback ? "en" : undefined}>
+            <MdxContent source={p.content} locale={locale} />
+          </div>
         </Container>
       </section>
-      <Container>
-        <div className="st-body prose prose-lg" lang={p.meta.fallback ? "en" : undefined}>
-          <MdxContent source={p.content} locale={locale} />
-        </div>
-      </Container>
       {where ? <ProjectCta title={p.meta.title} /> : null}
       <NextStop stop={where} />
     </article>
