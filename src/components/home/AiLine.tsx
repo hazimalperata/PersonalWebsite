@@ -7,6 +7,7 @@ import { gsap, ScrollTrigger, useGSAP } from "@/components/transit/gsap";
 import { findStation, useNetwork } from "@/components/transit/NetworkProvider";
 import { Link } from "@/i18n/navigation";
 import { useMotionEnabled } from "@/lib/useMotionEnabled";
+import { stepLine, stopPositions } from "./stepLine";
 import { lineVars } from "./StationPanel";
 
 const STEPS = ["spec", "agents", "review", "gates"] as const;
@@ -30,22 +31,33 @@ export function AiLine() {
   useGSAP(
     () => {
       if (!motion || !root.current) return;
-      const fill = root.current.querySelector<HTMLElement>(".tn-svc-fill")!;
+      const fills = gsap.utils.toArray<HTMLElement>(".tn-svc-fill", root.current);
       const stops = gsap.utils.toArray<HTMLElement>(".tn-svc li", root.current);
-      stops.forEach((s) => (s.dataset.on = "0"));
-      gsap.set(fill, { "--p": 0 });
+      const dots = gsap.utils.toArray<HTMLElement>(".tn-svc-dot", root.current);
+      // where each dot sits on the line, measured: the line runs across on a wide screen and down on a phone
+      let at: number[] = [];
+      const draw = (progress: number) => {
+        const state = stepLine(progress, at);
+        fills.forEach((f, i) => gsap.set(f, { "--p": state.fill[i] }));
+        stops.forEach((s, i) => {
+          const on = state.on[i] ? "1" : "0";
+          if (s.dataset.on !== on) s.dataset.on = on;
+        });
+      };
+      const measure = () => {
+        at = stopPositions(dots.map((d) => d.getBoundingClientRect()));
+      };
+      measure();
+      draw(0);
       ScrollTrigger.create({
         trigger: root.current.querySelector(".tn-svc-wrap"),
         start: "top 78%",
         end: "bottom 62%",
-        scrub: 0.5,
-        onUpdate: (self) => {
-          gsap.set(fill, { "--p": self.progress });
-          stops.forEach((s, i) => {
-            const on = self.progress >= (i + 0.2) / stops.length - 0.02 ? "1" : "0";
-            if (s.dataset.on !== on) s.dataset.on = on;
-          });
+        onRefresh: (self) => {
+          measure();
+          draw(self.progress);
         },
+        onUpdate: (self) => draw(self.progress),
       });
       const cards = gsap.utils.toArray<HTMLElement>(".tn-aicard", root.current);
       gsap.set(cards, { opacity: 0, y: 24 });
@@ -69,11 +81,15 @@ export function AiLine() {
         <p className="tn-lead">{t("lead")}</p>
       </div>
       <div className="tn-svc-wrap">
-        <span className="tn-svc-bar" aria-hidden="true" />
-        <span className="tn-svc-fill" aria-hidden="true" />
         <ol className="tn-svc" aria-label={t("stepsLabel")}>
           {STEPS.map((key, i) => (
             <li key={key} data-on="1">
+              {/* the piece of line from this dot to the next one: centre to centre in both layouts */}
+              {i < STEPS.length - 1 ? (
+                <span className="tn-svc-bar" aria-hidden="true">
+                  <span className="tn-svc-fill" />
+                </span>
+              ) : null}
               <span className="tn-svc-dot" aria-hidden="true">
                 {i + 1}
               </span>

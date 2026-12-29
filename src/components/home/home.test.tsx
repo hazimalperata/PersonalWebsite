@@ -34,6 +34,7 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 
 import { NetworkProvider } from "@/components/transit/NetworkProvider";
+import { profile, type ExperienceItem } from "@/data/profile";
 import { kindOf } from "@/components/transit/WorkMedia";
 import { loadNetwork, type Network } from "@/lib/network";
 import { AiLine } from "./AiLine";
@@ -294,5 +295,28 @@ describe("Legend", () => {
     expect(container.querySelector(".tn-exp")?.textContent).toContain("Tersane Dijital");
     expect(container.querySelector(".tn-exp")?.textContent).toContain("Yazılım Geliştirici");
     expect(container.querySelector(".tn-exp-about")?.textContent).toBe("Şu an çalıştığım dijital ajans");
+  });
+
+  it("lists the work inside the current job: every station by its own name with a link, the rest as text", () => {
+    for (const locale of ["en", "tr"] as const) {
+      const { container } = view(<Legend />, locale);
+      const work = (profile.experience as ExperienceItem[]).flatMap((e) => e.work ?? []);
+      const items = [...container.querySelectorAll<HTMLElement>(".tn-exp-w > li")];
+      expect(items).toHaveLength(work.length);
+      work.forEach((w, i) => {
+        expect(items[i].querySelector("p")?.textContent).toBe(w.text[locale]);
+        const name = items[i].querySelector("h5")!;
+        if ("slug" in w) {
+          const station = networks[locale].lines.flatMap((l) => l.stations).find((s) => s.slug === w.slug);
+          expect(station, `${w.slug} is not on the network`).toBeDefined();
+          expect(name.querySelector("a")?.getAttribute("href")).toBe(station!.href);
+          expect(name.textContent).toBe(station!.title);
+        } else {
+          expect(name.textContent).toBe(w.name[locale]);
+          expect(name.querySelector("a")).toBeNull();
+        }
+      });
+      cleanup();
+    }
   });
 });

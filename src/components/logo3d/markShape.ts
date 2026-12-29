@@ -1,6 +1,7 @@
-import { BufferGeometry, ExtrudeGeometry, type Shape } from "three";
+import type { BufferGeometry, Shape } from "three";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
+import { bevelGeometry } from "./bevel";
 import { MARK_HEIGHT, MARK_PIECE_PATHS, MARK_WIDTH } from "./markPath";
 
 /**
@@ -42,19 +43,9 @@ export function pieceShapes(piece: number): Shape[] {
 export function buildMarkGeometry(o: MarkGeometryOptions): MarkGeometry {
   const bevel = o.bevel ?? 0;
   const extrude = (shapes: Shape[]): BufferGeometry => {
-    const g = new ExtrudeGeometry(shapes, {
-      depth: o.depth,
-      steps: 1,
-      curveSegments: o.curveSegments ?? 12,
-      bevelEnabled: bevel > 0,
-      bevelSize: bevel,
-      bevelThickness: bevel,
-      // bevelOffset = -bevelSize: the side wall sits exactly on the drawn outline, the front face is inset
-      bevelOffset: -bevel,
-      bevelSegments: o.bevelSegments ?? 2,
-    });
-    g.translate(0, 0, -o.depth / 2);
-    // ExtrudeGeometry is not indexed, so this smooths the bevel shading in place and keeps the material groups
+    // the side wall sits exactly on the drawn outline, the front face is inset
+    const g = bevelGeometry(shapes, { depth: o.depth, bevel, bevelSegments: o.bevelSegments ?? 2, curveSegments: o.curveSegments ?? 12 });
+    // not indexed, so this smooths the bevel shading in place and keeps the material groups
     return o.crease === undefined ? g : toCreasedNormals(g, o.crease);
   };
   const perPiece = MARK_PIECE_PATHS.map((_, i) => pieceShapes(i));

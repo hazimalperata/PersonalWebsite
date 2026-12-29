@@ -2,6 +2,9 @@ export type L = { en: string; tr: string };
 
 export type SocialIcon = "linkedin" | "github" | "instagram" | "email";
 
+/** One piece of work in a job. A `slug` is a station: its name, line and link come from the network. */
+export type ExperienceWork = ({ slug: string } | { name: L }) & { text: L };
+
 export interface ExperienceItem {
   company: string;
   role: L;
@@ -11,7 +14,10 @@ export interface ExperienceItem {
   from: string;
   /** ISO month; `null` means "present" */
   to: string | null;
+  /** The first point is the summary the home page shows. */
   points: L[];
+  /** What the job is made of, listed under the summary. */
+  work?: ExperienceWork[];
 }
 
 export interface EducationItem {
@@ -62,20 +68,66 @@ export const profile = {
       to: null,
       points: [
         {
-          en: "Build and ship Dremly and Posme: the iOS and Android apps, and the backends and admin panels behind them. Both are live on the App Store and Google Play.",
-          tr: "Dremly'yi ve Posme'yi geliştirip yayınlıyorum: iOS ve Android uygulamaları, arkalarındaki backend'ler ve yönetim panelleri. İkisi de App Store ve Google Play'de.",
+          en: "I build mobile apps, web panels and the backends behind them, and take them to release. I also look after the server they run on.",
+          tr: "Mobil uygulamaları, web panellerini ve arkalarındaki backend'leri geliştirip yayına alıyorum. Çalıştıkları sunucuya da ben bakıyorum.",
+        },
+      ],
+      work: [
+        {
+          slug: "dremly",
+          text: {
+            en: "An AI dream journal, live on the App Store and Google Play. I build the app, the backend, the admin panel and the website.",
+            tr: "Yapay zekâ destekli rüya günlüğü, App Store ve Google Play'de yayında. Uygulamayı, backend'i, yönetim panelini ve web sitesini geliştiriyorum.",
+          },
         },
         {
-          en: "Built a movement-analysis platform for Rommer International, a hospital: the mobile app, the staff panel and the backend. Now building the staff app for the hospital's internal system.",
-          tr: "Rommer International hastanesi için bir hareket analizi platformu kurdum: mobil uygulama, personel paneli ve backend. Şimdi hastanenin iç sistemi için personel uygulamasını geliştiriyorum.",
+          slug: "posme",
+          text: {
+            en: "A camera app that guides you into a pose, live in both stores. I rewrote it from Flutter to React Native. A teammate and I build its backend and admin panel.",
+            tr: "Kullanıcıyı poza yönlendiren kamera uygulaması, iki mağazada da yayında. Flutter ile yazılmış ilk sürümü React Native ile yeniden yazdım. Backend'ini ve yönetim panelini bir ekip arkadaşımla birlikte geliştiriyorum.",
+          },
         },
         {
-          en: "Run the server the products live on: releases, monitoring, status pages and a daily report for the team.",
-          tr: "Ürünlerin çalıştığı sunucuyu yönetiyorum: yayınlar, izleme, durum sayfaları ve ekibe giden günlük rapor.",
+          slug: "engelsiz-rota",
+          text: {
+            en: "A map of accessible places in Bursa, in six languages, that also works offline. I built the whole mobile app. It is live in both stores.",
+            tr: "Bursa'daki erişilebilir mekânların haritası. Altı dilde, çevrimdışı da çalışıyor. Mobil uygulamanın tamamını geliştirdim, iki mağazada da yayında.",
+          },
         },
         {
-          en: "Maintain the mobile app template and admin kit that new apps start from.",
-          tr: "Yeni uygulamaların üzerine kurulduğu mobil uygulama şablonunu ve admin kitini geliştiriyorum.",
+          slug: "rommer-movement-analysis",
+          text: {
+            en: "Patients exercise in front of the phone camera and the app analyses their posture as they move. I am the only engineer on the app, the staff panel and the backend. In development.",
+            tr: "Hasta telefon kamerasının karşısında egzersiz yapıyor, uygulama duruşunu o anda analiz ediyor. Uygulamanın, personel panelinin ve backend'in tek mühendisiyim. Geliştirme aşamasında.",
+          },
+        },
+        {
+          slug: "rommer-hospital-system",
+          text: {
+            en: "I build the staff app for iOS and Android, and work on the backend and the web side. In development.",
+            tr: "Personelin iOS ve Android uygulamasını geliştiriyorum, backend'inde ve web tarafında da çalışıyorum. Geliştirme aşamasında.",
+          },
+        },
+        {
+          slug: "tersane-rota",
+          text: {
+            en: "A panel where clients open requests, and the team delivers the work and gets it approved. I am its only engineer. In development.",
+            tr: "Müşterinin istek açtığı, ekibin işi teslim edip onay aldığı iş takip paneli. Tek mühendisi benim. Geliştirme aşamasında.",
+          },
+        },
+        {
+          name: { en: "Server and releases", tr: "Sunucu ve yayınlar" },
+          text: {
+            en: "I run the server the products live on: releases, monitoring, status pages and a daily report for the team.",
+            tr: "Ürünlerin çalıştığı sunucuyu yönetiyorum: yayınlar, izleme, durum sayfaları ve ekibe giden günlük rapor.",
+          },
+        },
+        {
+          name: { en: "Shared tools", tr: "Ortak araçlar" },
+          text: {
+            en: "The mobile app template and the admin panel kit that new projects start from, and a video pipeline that cuts and captions the agency's short videos.",
+            tr: "Yeni projelerin üzerine kurulduğu mobil uygulama şablonu ve yönetim paneli kiti, bir de ajansın kısa videolarını kesip altyazısını ekleyen bir video hattı.",
+          },
         },
       ],
     },

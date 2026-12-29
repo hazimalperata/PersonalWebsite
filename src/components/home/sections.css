@@ -170,28 +170,30 @@
 
 /* ---------- AI ---------- */
 .tn-svc {
+  --dot: 32px;
+  --bar: 10px;
+  --gap: 28px;
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
+  gap: var(--gap);
   margin-top: 8px;
   padding: 0;
   list-style: none;
 }
-.tn-svc-bar,
-.tn-svc-fill {
-  position: absolute;
-  left: 16px;
-  right: calc(25% - 16px);
-  top: 15px;
-  height: 10px;
-  border-radius: 5px;
-}
+/* one piece of line per gap, from the centre of a dot to the centre of the next one (a step's width plus the gap) */
 .tn-svc-bar {
+  position: absolute;
+  left: calc(var(--dot) / 2);
+  top: calc((var(--dot) - var(--bar)) / 2);
+  width: calc(100% + var(--gap));
+  height: var(--bar);
   background: var(--hair);
 }
 .tn-svc-fill {
   --p: 1;
+  position: absolute;
+  inset: 0;
   background: var(--ink);
   transform: scaleX(var(--p));
   transform-origin: left center;
@@ -215,8 +217,8 @@
   top: 0;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: var(--dot);
+  height: var(--dot);
   border-radius: 50%;
   background: #fff;
   border: 5px solid var(--ink);
@@ -279,18 +281,15 @@
 }
 @media (max-width: 899px) {
   .tn-svc {
+    --gap: 30px;
     grid-template-columns: 1fr;
-    gap: 30px;
     padding-left: 0;
   }
-  .tn-svc-bar,
-  .tn-svc-fill {
-    left: 11px;
-    right: auto;
-    top: 16px;
-    bottom: 20px;
-    width: 10px;
-    height: auto;
+  .tn-svc-bar {
+    left: calc((var(--dot) - var(--bar)) / 2);
+    top: calc(var(--dot) / 2);
+    width: var(--bar);
+    height: calc(100% + var(--gap));
   }
   .tn-svc-fill {
     transform: scaleY(var(--p));
@@ -367,11 +366,11 @@
   transform: scaleY(var(--p));
   transform-origin: center top;
 }
-.tn-exp li {
+.tn-exp > li {
   position: relative;
   padding-bottom: 34px;
 }
-.tn-exp li:last-child {
+.tn-exp > li:last-child {
   padding-bottom: 0;
 }
 .tn-exp-dot {
@@ -702,4 +701,55 @@
   margin: 6px 0 0;
   font-size: 14px;
   color: var(--mute);
+}
+/* the work inside a job */
+.tn-exp-w {
+  max-width: 36em;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hair);
+}
+.tn-exp-w > li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.tn-exp-w .tn-rdl {
+  margin-top: 1px;
+}
+.tn-exp-w-dot {
+  width: 10px;
+  height: 10px;
+  margin: 6px 5px 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.tn-exp-w-n {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.tn-exp-w-n a {
+  text-decoration: underline;
+  text-decoration-color: var(--hair);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.tn-exp-w-n a:hover {
+  text-decoration-color: currentColor;
+}
+.tn-exp-w .tn-exp-l {
+  margin-top: 2px;
+}
+/* the experience column is the longer one: the lines stay in view beside it */
+@media (min-width: 900px) and (min-height: 800px) {
+  .tn-legend-lines {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
 }
